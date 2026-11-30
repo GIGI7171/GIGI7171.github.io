@@ -13,7 +13,7 @@
 :root{
   --bg:#eef2f4; --card:#ffffff; --ink:#1c2a33; --muted:#5d6c76; --line:#c6d0d6; --soft:#e2e9ed;
   --want:#3a6fb0; --see:#2f8a63; --diff:#d0702e;
-  --go:#2f8a63; --wait:#c99a12; --human:#d0702e; --no:#c23b3b;
+  --go:#2f8a63; --wait:#c99a12; --human:#d0702e; --no:#c23b3b; --purple:#7650b8;
   --display:"Huninn","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
   --body:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
   --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
@@ -22,11 +22,11 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#141b20; --card:#1d262d; --ink:#e6edf1; --muted:#9aa9b3; --line:#34434d; --soft:#26323a;
   --want:#78a6e6; --see:#5cc495; --diff:#f0995a;
-  --go:#5cc495; --wait:#e6c04a; --human:#f0995a; --no:#ef6f6f; color-scheme:dark}}
+  --go:#5cc495; --wait:#e6c04a; --human:#f0995a; --no:#ef6f6f; --purple:#b39ae8; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#141b20; --card:#1d262d; --ink:#e6edf1; --muted:#9aa9b3; --line:#34434d; --soft:#26323a;
   --want:#78a6e6; --see:#5cc495; --diff:#f0995a;
-  --go:#5cc495; --wait:#e6c04a; --human:#f0995a; --no:#ef6f6f; color-scheme:dark}
+  --go:#5cc495; --wait:#e6c04a; --human:#f0995a; --no:#ef6f6f; --purple:#b39ae8; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--ink)}
@@ -36,7 +36,7 @@ button{font:inherit;color:inherit}
 
 /* 頂部分頁列 */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--ink);color:var(--bg)}
-.top .in{max-width:1200px;margin:0 auto;height:var(--hdr);display:flex;align-items:center;gap:16px;
+.top .in{max-width:1600px;margin:0 auto;height:var(--hdr);display:flex;align-items:center;gap:16px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .brand{font-family:var(--display);font-size:20px;color:var(--bg);text-decoration:none;white-space:nowrap}
 .tabs{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
@@ -44,22 +44,30 @@ button{font:inherit;color:inherit}
 .tabs a:hover{opacity:1}
 .tabs a[aria-current="page"]{background:var(--bg);color:var(--ink);opacity:1}
 
-main{max-width:1200px;margin:0 auto;padding-block:14px 32px;
+main{max-width:1600px;margin:0 auto;padding-block:14px 32px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .view{display:grid;gap:12px}
 
 /* 速覽 */
-.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center}
-.hero h1{font-size:clamp(22px,2.6vw,30px);line-height:1.25}
-.hero p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
+.ov{display:grid;grid-template-columns:250px minmax(0,1fr) 260px;grid-template-areas:"side main info";gap:20px;align-items:start}
+.ovside{grid-area:side}.ov .panel{grid-area:main}.ovinfo{grid-area:info}
+.ovside,.ovinfo{position:sticky;top:calc(var(--hdr) + env(safe-area-inset-top,0px) + 14px);display:grid;gap:14px;align-content:start}
+.ident{display:grid;gap:4px;padding:4px 4px 12px;border-bottom:1px solid var(--line)}
+.ident h1{font-size:21px;line-height:1.35}
 .kicker{font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
-.stat b{display:block;font-family:var(--display);font-size:21px;line-height:1.2;font-variant-numeric:tabular-nums}
-.stat span{font-size:12px;color:var(--muted);line-height:1.4;display:block}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.stepper{display:grid;gap:2px}
+.stepper .chip{display:flex;align-items:center;gap:10px;border:0;background:none;border-radius:10px;padding:7px 10px;text-align:left;color:var(--muted);font-weight:700;font-size:14px;cursor:pointer}
+.stepper .chip:hover{background:var(--soft);color:var(--ink)}
+.stepper .chip .n{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--muted);font-family:var(--mono);font-size:12px;margin:0}
+.stepper .chip[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.stepper .chip[aria-selected="true"] .n{background:var(--diff);color:var(--card)}
+.hint{margin:0;font-size:12px;color:var(--muted);padding-left:10px}
+.ovinfo .about{margin:0;font-size:14px;line-height:1.75;color:var(--ink)}
+.stats{display:grid;grid-template-columns:1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0;border-top:4px solid var(--c,var(--ink))}
+.stat b{display:block;font-family:var(--display);font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted);line-height:1.5;display:block;margin-top:2px}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;color:var(--muted)}
-.chip .n{font-family:var(--mono);margin-right:6px}
 .chip[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 20px;display:grid;gap:12px}
 .ch{display:grid;gap:14px;align-content:start}
@@ -135,11 +143,16 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 .empty{color:var(--muted);margin:0}
 
 /* 名詞 */
-.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
-.terms div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
-.terms dt{font-weight:900;font-family:var(--mono);font-size:15px;overflow-wrap:anywhere}
-.terms dt small{font-family:var(--body);font-weight:700;color:var(--muted);font-size:12px;margin-left:6px}
-.terms dd{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start}
+.term{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:12px 16px;display:grid;gap:6px;align-content:start;min-width:0}
+.term .cat{font-size:12px;font-weight:700;color:var(--c);letter-spacing:.06em}
+.term h3{font-size:20px;line-height:1.3;overflow-wrap:anywhere}
+.term h3 small{font-family:var(--mono);font-size:12px;color:var(--muted);margin-left:8px;font-weight:400}
+.term p{margin:0;font-size:15px}
+.term .ex{font-size:14px;color:var(--ink);background:color-mix(in srgb,var(--c) 11%,var(--card));border-radius:8px;padding:6px 10px}
+.term .ex b{color:var(--c);margin-right:8px}
+.dotc{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px}
+.vchips .chip .l{display:flex;align-items:center}
 
 /* 規劃書 */
 .toc{list-style:none;margin:0;padding:0;display:grid;gap:2px}
@@ -147,11 +160,27 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 .toc a:hover{background:var(--soft);color:var(--ink)}
 .toc a[aria-current="true"]{background:var(--ink);color:var(--bg);font-weight:700}
 .secsel{display:none}
+.plan3{grid-template-columns:260px minmax(0,1fr) 250px}
+.outline ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.outline a{display:grid;gap:2px;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--ink);border-left:3px solid var(--line)}
+.outline a:hover{background:var(--soft);border-left-color:var(--diff)}
+.outline a b{font-size:13px}
+.outline a span{font-size:12px;color:var(--muted);line-height:1.5}
+.outline .none{font-size:13px;color:var(--muted)}
+.psec h3{scroll-margin-top:calc(var(--hdr) + 20px)}
 .psec{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 24px;display:grid;gap:12px;min-width:0}
 .psec h2{font-size:clamp(22px,3vw,28px)}
 .psec .body{display:grid;gap:12px;min-width:0}
 .psec .body > *{margin:0}
 .psec h3{font-size:19px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.gist{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;padding:16px 18px;border-radius:16px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--want) 14%,var(--card)),var(--card) 70%);border:1px solid color-mix(in srgb,var(--want) 35%,var(--line))}
+.gist .gi{width:56px;height:56px;padding:13px;border-radius:16px;background:var(--ink);color:var(--bg)}
+.gist .gs{font-family:var(--display);font-size:clamp(18px,2.1vw,22px);line-height:1.55;margin:0;text-wrap:pretty}
+.gk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.gk span{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid color-mix(in srgb,var(--want) 35%,var(--line));color:var(--want)}
+.psec .sub{padding:7px 12px;border-radius:10px;background:var(--soft);font-weight:700;font-size:15px;display:flex;gap:8px;align-items:baseline}
+.psec .sub::before{content:"→";color:var(--diff);font-weight:900}
 .psec h4{font-size:16px;color:var(--muted)}
 .psec ul,.psec ol{padding-left:1.3em;display:grid;gap:4px}
 .psec blockquote{margin:0;padding:8px 14px;border-left:4px solid var(--line);color:var(--muted)}
@@ -179,13 +208,26 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}.steps.run li{animation:none}}
 
+@media (max-width:1320px){
+  .ov{grid-template-columns:240px minmax(0,1fr);grid-template-areas:"side main" "info main"}
+  .ovinfo{position:static}
+  .plan3{grid-template-columns:240px minmax(0,1fr)}
+  .outline{display:none}
+  .terms{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (max-width:980px){
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .terms{grid-template-columns:repeat(2,minmax(0,1fr))}
   .split{grid-template-columns:1fr}
 }
 @media (max-width:820px){
-  .hero{grid-template-columns:1fr}
+  .ov{grid-template-columns:1fr;grid-template-areas:"side" "main" "info"}
+  .ovside{position:static}
+  .ident h1{font-size:19px}
+  .stepper{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}
+  .stepper .chip{white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 10px 5px 5px}
+  .hint{display:none}
+  .ovinfo .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .terms{grid-template-columns:1fr}
   .two{grid-template-columns:1fr}
   .side{position:static;max-height:none;overflow:visible}
   .vchips{display:flex;overflow-x:auto;gap:6px}
@@ -200,6 +242,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 }
 @media (max-width:480px){
   .g2,.g3,.g4,.agents,.steps,.terms,.stats{grid-template-columns:1fr}
+  .gist{grid-template-columns:1fr}
   .row{grid-template-columns:1fr}
   .row.head{display:none}
   .pic{overflow-x:auto}
@@ -226,6 +269,26 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0 L10 5 L0 10 Z" class="f-ink"/>
     </marker>
+
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20z M12 10v5 M12 18v.5"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5z"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4 M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-question" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7 M12 17v.5"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4 M15 2v4 M9 18v4 M15 18v4 M2 9h4 M2 15h4 M18 9h4 M18 15h4"/></symbol>
+    <symbol id="i-arch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="8.5" y="16" width="7" height="5" rx="1"/><path d="M6.5 8v4h11V8 M12 12v4"/></symbol>
+    <symbol id="i-agents" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><circle cx="12" cy="17" r="3"/><path d="M9 10.5l2 4 M15 10.5l-2 4"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5 M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h5 M16 12h5 M8 8v8 M16 8v8 M11 6l2 3 M13 15l-2 3"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-6 4 12 3-9 2 3h5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c3-1.5 6-1.5 9 0v15c-3-1.5-6-1.5-9 0z M12 5c3-1.5 6-1.5 9 0v15c-3-1.5-6-1.5-9 0z"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8 M12 16v4"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18 M3 14h18 M9 4v16"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6 M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.3-2L14 9V3 M7 15h10"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10 M10 20V4 M16 20v-7 M22 20H2"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
   </defs>
 </svg>
 
@@ -241,32 +304,23 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 
 <main>
 
-<section class="view" id="v-overview" aria-label="速覽">
-  <div class="hero">
-    <div>
-      <div class="kicker">斷連不斷控</div>
-      <h1>多 Agent 協同智慧環控系統</h1>
-      <p>參考 AWS IoT Device Shadow 的狀態模型，在既有環控設備與 MCP Server 上新增地端任務續行、狀態協調與規則式安全監督，使多 Agent 控制任務在連線中斷後仍能依設備實際狀態恢復</p>
-    </div>
-    <div class="stats">
-      <div class="stat"><b>29 / 30</b><span>實機連續控制後門風扇成功，另 1 次執行前已符合目標</span></div>
-      <div class="stat"><b>3 秒</b><span>服務遭強制終止後由 systemd 重新啟動並接續任務</span></div>
-      <div class="stat"><b>0%</b><span>模擬離線期間逾期命令的送出比例（30 次）</span></div>
-    </div>
-  </div>
-
-  <div class="chips" role="tablist" aria-label="速覽章節" id="ovchips">
-    <button class="chip" role="tab" data-ch="1" aria-selected="true"><span class="n">1</span>背景與動機</button>
-    <button class="chip" role="tab" data-ch="2"><span class="n">2</span>系統架構</button>
-    <button class="chip" role="tab" data-ch="3"><span class="n">3</span>核心做法</button>
-    <button class="chip" role="tab" data-ch="4"><span class="n">4</span>狀態模型與協調</button>
-    <button class="chip" role="tab" data-ch="5"><span class="n">5</span>控制任務流程</button>
-    <button class="chip" role="tab" data-ch="6"><span class="n">6</span>規則式安全監督</button>
-    <button class="chip" role="tab" data-ch="7"><span class="n">7</span>執行許可</button>
-    <button class="chip" role="tab" data-ch="8"><span class="n">8</span>多 Agent 職責</button>
-    <button class="chip" role="tab" data-ch="9"><span class="n">9</span>實機故障測試</button>
-    <button class="chip" role="tab" data-ch="10"><span class="n">10</span>模擬環境比較</button>
-  </div>
+<section class="view ov" id="v-overview" aria-label="速覽">
+  <aside class="ovside">
+    <div class="ident"><div class="kicker">斷連不斷控</div><h1>多 Agent 協同智慧環控系統</h1></div>
+    <nav class="stepper" role="tablist" aria-label="速覽章節" id="ovchips">
+      <button class="chip" role="tab" data-ch="1" aria-selected="true"><span class="n">1</span>背景與動機</button>
+      <button class="chip" role="tab" data-ch="2"><span class="n">2</span>系統架構</button>
+      <button class="chip" role="tab" data-ch="3"><span class="n">3</span>核心做法</button>
+      <button class="chip" role="tab" data-ch="4"><span class="n">4</span>狀態模型與協調</button>
+      <button class="chip" role="tab" data-ch="5"><span class="n">5</span>控制任務流程</button>
+      <button class="chip" role="tab" data-ch="6"><span class="n">6</span>規則式安全監督</button>
+      <button class="chip" role="tab" data-ch="7"><span class="n">7</span>執行許可</button>
+      <button class="chip" role="tab" data-ch="8"><span class="n">8</span>多 Agent 職責</button>
+      <button class="chip" role="tab" data-ch="9"><span class="n">9</span>實機故障測試</button>
+      <button class="chip" role="tab" data-ch="10"><span class="n">10</span>模擬環境比較</button>
+    </nav>
+    <p class="hint">鍵盤 ← → 可切換章節</p>
+  </aside>
 
   <div class="panel">
     <article class="ch" data-ch="1">
@@ -579,6 +633,16 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
       <button type="button" id="ovnext">下一章</button>
     </div>
   </div>
+  <aside class="ovinfo">
+    <div class="kicker">專案概述</div>
+    <p class="about">參考 AWS IoT Device Shadow 的狀態模型，在既有環控設備與 MCP Server 上新增地端任務續行、狀態協調與規則式安全監督，使多 Agent 控制任務在連線中斷後仍能依設備實際狀態恢復</p>
+    <div class="stats">
+      <div class="stat" style="--c:var(--go)"><b>29 / 30</b><span>實機連續控制後門風扇成功，另 1 次執行前已符合目標</span></div>
+      <div class="stat" style="--c:var(--want)"><b>3 秒</b><span>服務遭強制終止後由 systemd 重新啟動並接續任務</span></div>
+      <div class="stat" style="--c:var(--diff)"><b>0%</b><span>模擬離線期間逾期命令的送出比例（30 次）</span></div>
+    </div>
+  </aside>
+
 </section>
 
 <section class="view" id="v-qa" aria-label="常見問答" hidden>
@@ -643,32 +707,43 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
   <div class="two">
     <aside class="side">
       <input class="search" type="search" id="tsearch" placeholder="搜尋名詞" aria-label="搜尋名詞">
+      <div class="vchips" id="tcats">
+        <button class="chip" data-cat="all" aria-selected="true"><span class="l">全部</span><span class="c">19</span></button>
+        <button class="chip" data-cat="platform" aria-selected="false" style="--c:var(--see)"><span class="l"><span class="dotc"></span>平台與介面</span><span class="c">2</span></button>
+        <button class="chip" data-cat="state" aria-selected="false" style="--c:var(--want)"><span class="l"><span class="dotc"></span>狀態模型</span><span class="c">5</span></button>
+        <button class="chip" data-cat="task" aria-selected="false" style="--c:var(--diff)"><span class="l"><span class="dotc"></span>任務與控制</span><span class="c">5</span></button>
+        <button class="chip" data-cat="safety" aria-selected="false" style="--c:var(--no)"><span class="l"><span class="dotc"></span>安全</span><span class="c">4</span></button>
+        <button class="chip" data-cat="data" aria-selected="false" style="--c:var(--purple)"><span class="l"><span class="dotc"></span>資料與模型</span><span class="c">3</span></button>
+      </div>
       <span class="count" id="tcount"></span>
     </aside>
-    <dl class="terms" id="tlist">
-      <div><dt>MCP Server</dt><dd>把環控既有的查詢與控制功能包成工具，讓 Agent 呼叫</dd></div>
-      <div><dt>OpenClaw</dt><dd>執行多個 Agent 的平台，提供 Agent 隔離、路由、各 Agent 的工具政策、Dashboard 與排程（Automations）</dd></div>
-      <div><dt>Device Shadow<small>AWS IoT</small></dt><dd>AWS 用 desired、reported、delta 表示設備狀態的文件模型，我們參考它在地端實作</dd></div>
-      <div><dt>Device State Store</dt><dd>保存每台設備 desired、reported、delta、版本與觀測時間的地端資料儲存</dd></div>
-      <div><dt>Reconciliation Controller<small>協調控制器</small></dt><dd>每 2 秒檢查未完成的任務，依差異、資料時間、期限與重試次數決定下一步</dd></div>
-      <div><dt>MQTT State Adapter<small>狀態轉接程式</small></dt><dd>每 5 秒讀環控 API 的即時感測快取，把設備實際狀態寫成 reported</dd></div>
-      <div><dt>冪等<small>idempotency</small></dt><dd>同一個請求重送幾次，結果都跟送一次一樣，靠 task_id 與 automation_run_id 達成</dd></div>
-      <div><dt>lease</dt><dd>有期限的執行權，同一台設備同時只有一個任務持有，逾時就交給恢復流程重新判斷</dd></div>
-      <div><dt>Execution Permit<small>執行許可</small></dt><dd>安全監督通過後發出的一次性許可，寫明工具、參數與有效時間，執行 Agent 要拿著它才能呼叫 MCP</dd></div>
-      <div><dt>allow／wait／reject／manual_review</dt><dd>安全監督的四種決策：允許、等待、拒絕、轉人工</dd></div>
-      <div><dt>already_satisfied</dt><dd>執行前或恢復時設備已經是目標狀態，任務結束且不送命令</dd></div>
-      <div><dt>unknown</dt><dd>狀態來源暫時拿不到有效資料，延後驗證，不重送命令</dd></div>
-      <div><dt>Runtime Assurance、Simplex</dt><dd>用可信任的監督元件限制複雜元件輸出的架構概念，安全監督參考這個想法</dd></div>
-      <div><dt>RAG</dt><dd>先檢索文件再回答，手冊 Agent 用它查設備規格與操作手冊，回答附來源</dd></div>
-      <div><dt>LSTM</dt><dd>處理時間序列的神經網路模型，用於預測機房環境並偵測偏離</dd></div>
-      <div><dt>append-only</dt><dd>任務事件紀錄只能新增，不能修改或刪除，用於追查每一步狀態變化</dd></div>
-    </dl>
+    <div class="terms" id="tlist">
+      <article class="term" data-cat="platform" style="--c:var(--see)"><span class="cat">平台與介面</span><h3>MCP Server<small>Model Context Protocol</small></h3><p>把環控既有的查詢與控制功能包成工具，讓 Agent 呼叫</p><p class="ex"><b>例</b>執行 Agent 透過 MCP 的風扇工具控制後門風扇</p></article>
+      <article class="term" data-cat="platform" style="--c:var(--see)"><span class="cat">平台與介面</span><h3>OpenClaw</h3><p>執行多個 Agent 的平台，提供 Agent 隔離、路由、各 Agent 的工具政策、Dashboard 與排程</p><p class="ex"><b>例</b>每個 Agent 有獨立的工作空間與工具允許清單</p></article>
+      <article class="term" data-cat="state" style="--c:var(--want)"><span class="cat">狀態模型</span><h3>desired／reported／delta</h3><p>desired 是任務要求的目標狀態，reported 是讀回的實際狀態，delta 是兩者的差異</p><p class="ex"><b>例</b>desired 為 OFF、reported 為 OUT 時，delta 為 OUT → OFF</p></article>
+      <article class="term" data-cat="state" style="--c:var(--want)"><span class="cat">狀態模型</span><h3>Device Shadow<small>AWS IoT</small></h3><p>AWS 以 desired、reported、delta 表示設備狀態的文件模型，本系統參考它在地端實作</p><p class="ex"><b>例</b>資料存在地端，運作時不需要連線 AWS IoT Core</p></article>
+      <article class="term" data-cat="state" style="--c:var(--want)"><span class="cat">狀態模型</span><h3>Device State Store<small>設備狀態儲存</small></h3><p>保存每台設備 desired、reported、delta、版本與觀測時間的地端資料儲存</p><p class="ex"><b>例</b>比目前版本舊的狀態更新會被拒絕</p></article>
+      <article class="term" data-cat="state" style="--c:var(--want)"><span class="cat">狀態模型</span><h3>Reconciliation Controller<small>協調控制器</small></h3><p>每 2 秒檢查未完成的任務，依差異、資料時間、期限與重試次數決定下一步</p><p class="ex"><b>例</b>發現 delta 且任務仍有效時，交給安全監督檢查</p></article>
+      <article class="term" data-cat="state" style="--c:var(--want)"><span class="cat">狀態模型</span><h3>MQTT State Adapter<small>狀態轉接程式</small></h3><p>每 5 秒讀取環控 API 的即時感測快取，把設備實際狀態連同觀測時間寫成 reported</p><p class="ex"><b>例</b>讀到後門風扇為 OFF，更新 reported 並重新計算 delta</p></article>
+      <article class="term" data-cat="task" style="--c:var(--diff)"><span class="cat">任務與控制</span><h3>冪等<small>idempotency</small></h3><p>同一個請求重送幾次，結果都和送一次相同，由 task_id 與 automation_run_id 達成</p><p class="ex"><b>例</b>同一 request_id 重送 3 次，只對應 1 筆任務、送出 1 次命令</p></article>
+      <article class="term" data-cat="task" style="--c:var(--diff)"><span class="cat">任務與控制</span><h3>lease<small>執行權</small></h3><p>有期限的執行權，同一台設備同時只有一個任務持有，逾時後交給恢復流程重新判斷</p><p class="ex"><b>例</b>前一個任務仍持有後門風扇的 lease 時，新任務等待</p></article>
+      <article class="term" data-cat="task" style="--c:var(--diff)"><span class="cat">任務與控制</span><h3>already_satisfied</h3><p>執行前或恢復時設備已經是目標狀態，任務結束且不送命令</p><p class="ex"><b>例</b>要關閉的風扇本來就是 OFF，直接結案</p></article>
+      <article class="term" data-cat="task" style="--c:var(--diff)"><span class="cat">任務與控制</span><h3>unknown</h3><p>狀態來源暫時拿不到有效資料，延後驗證，不重送命令</p><p class="ex"><b>例</b>命令送出後 MQTT 中斷，任務標為 unknown，恢復後再判定</p></article>
+      <article class="term" data-cat="task" style="--c:var(--diff)"><span class="cat">任務與控制</span><h3>expired</h3><p>任務超過 expires_at，結束且禁止控制</p><p class="ex"><b>例</b>離線期間逾期的排程任務，恢復後不補送</p></article>
+      <article class="term" data-cat="safety" style="--c:var(--no)"><span class="cat">安全</span><h3>Execution Permit<small>執行許可</small></h3><p>安全監督通過後發出的一次性許可，限定工具、參數與有效時間，並登記於資料庫</p><p class="ex"><b>例</b>使用一次即失效，逾期或內容不符都無法再用</p></article>
+      <article class="term" data-cat="safety" style="--c:var(--no)"><span class="cat">安全</span><h3>核准外掛<small>approval plugin</small></h3><p>OpenClaw 外掛，在執行 Agent 呼叫控制工具前回資料庫比對執行許可</p><p class="ex"><b>例</b>偽造的許可查無紀錄，呼叫遭攔截</p></article>
+      <article class="term" data-cat="safety" style="--c:var(--no)"><span class="cat">安全</span><h3>allow／wait／reject／manual_review</h3><p>安全監督的四種決策：允許、等待、拒絕、轉人工</p><p class="ex"><b>例</b>關閉冷氣屬於高風險動作，決策為 manual_review</p></article>
+      <article class="term" data-cat="safety" style="--c:var(--no)"><span class="cat">安全</span><h3>Runtime Assurance、Simplex</h3><p>以可信任的監督元件限制複雜元件輸出的架構概念，安全監督參考這個想法</p><p class="ex"><b>例</b>LLM 的控制意圖必須先通過確定性規則才會執行</p></article>
+      <article class="term" data-cat="data" style="--c:var(--purple)"><span class="cat">資料與模型</span><h3>RAG<small>Retrieval-Augmented Generation</small></h3><p>先檢索文件再產生回答，手冊 Agent 用它查詢設備規格與操作手冊，回答附來源</p><p class="ex"><b>例</b>詢問感測數值異常時，回覆附上維護案例的來源</p></article>
+      <article class="term" data-cat="data" style="--c:var(--purple)"><span class="cat">資料與模型</span><h3>LSTM<small>Long Short-Term Memory</small></h3><p>處理時間序列的神經網路模型，用於預測機房環境並偵測偏離</p><p class="ex"><b>例</b>服務每 5 分鐘匯入機房 LSTM 的檢查結果</p></article>
+      <article class="term" data-cat="data" style="--c:var(--purple)"><span class="cat">資料與模型</span><h3>append-only<small>僅能新增</small></h3><p>任務事件紀錄只能新增，不能修改或刪除，用於追查每一步狀態變化</p><p class="ex"><b>例</b>更新與刪除由資料庫觸發器阻擋</p></article>
+    </div>
   </div>
   <p class="empty" id="tempty" hidden>找不到符合的名詞</p>
 </section>
 
 <section class="view" id="v-plan" aria-label="完整規劃書" hidden>
-  <div class="two">
+  <div class="two plan3">
     <aside class="side">
       <select class="search secsel" id="secsel" aria-label="選擇章節">
         <option value="1">1. 專題摘要</option>
@@ -693,37 +768,38 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
         <option value="20">20. 參考資料</option>
       </select>
       <ol class="toc" id="toc">
-        <li><a href="#plan-1" data-sec="1">1. 專題摘要</a></li>
-        <li><a href="#plan-2" data-sec="2">2. 研究背景與問題</a></li>
-        <li><a href="#plan-3" data-sec="3">3. 專題定位</a></li>
-        <li><a href="#plan-4" data-sec="4">4. 研究目標</a></li>
-        <li><a href="#plan-5" data-sec="5">5. 研究問題與假設</a></li>
-        <li><a href="#plan-6" data-sec="6">6. 現有設備、服務與資料</a></li>
-        <li><a href="#plan-7" data-sec="7">7. 整體系統架構</a></li>
-        <li><a href="#plan-8" data-sec="8">8. 多 Agent 設計</a></li>
-        <li><a href="#plan-9" data-sec="9">9. 可靠任務服務</a></li>
-        <li><a href="#plan-10" data-sec="10">10. 命令後驗證</a></li>
-        <li><a href="#plan-11" data-sec="11">11. 斷線容錯與任務恢復</a></li>
-        <li><a href="#plan-12" data-sec="12">12. 異常診斷</a></li>
-        <li><a href="#plan-13" data-sec="13">13. 手冊查詢與歷史案例</a></li>
-        <li><a href="#plan-14" data-sec="14">14. 管理介面（OpenClaw Dashboard）</a></li>
-        <li><a href="#plan-15" data-sec="15">15. 資料庫設計</a></li>
-        <li><a href="#plan-16" data-sec="16">16. 規則式安全監督與控制限制</a></li>
-        <li><a href="#plan-17" data-sec="17">17. 實驗設計</a></li>
-        <li><a href="#plan-18" data-sec="18">18. 風險與處理方式</a></li>
-        <li><a href="#plan-19" data-sec="19">19. 實作與實測結果</a></li>
-        <li><a href="#plan-20" data-sec="20">20. 參考資料</a></li>
+        <li><a href="#plan-1" data-sec="1" title="在既有環控設備上加一層地端可靠任務服務，讓 Agent 下達的控制任務在斷線後仍能依設備實際狀態接續">1. 專題摘要</a></li>
+        <li><a href="#plan-2" data-sec="2" title="MCP 回傳成功不等於設備已動作，斷線、重啟與重複觸發會讓任務遺失、重複或在錯誤時間執行">2. 研究背景與問題</a></li>
+        <li><a href="#plan-3" data-sec="3" title="定位為嵌入式系統與行動計算領域的邊緣智慧控制系統，貢獻集中在狀態保存、斷線恢復與安全監督">3. 專題定位</a></li>
+        <li><a href="#plan-4" data-sec="4" title="九項目標從地端狀態模型、命令後驗證一路到安全監督與多 Agent 權限，最後以故障情境量測成效">4. 研究目標</a></li>
+        <li><a href="#plan-5" data-sec="5" title="六個研究問題各對應一個假設與量測指標，涵蓋狀態協調、任務恢復、重複控制、安全攔截、權限分離與異常偵測">5. 研究問題與假設</a></li>
+        <li><a href="#plan-6" data-sec="6" title="硬體與既有服務全部保留，14 天資料快照顯示讀回狀態足以判定控制結果，功率與溫度可作為效果證據">6. 現有設備、服務與資料</a></li>
+        <li><a href="#plan-7" data-sec="7" title="排程與對話建立任務，地端服務決定下一步，安全監督通過後才由執行 Agent 呼叫既有 MCP Server">7. 整體系統架構</a></li>
+        <li><a href="#plan-8" data-sec="8" title="六個 Agent 各自隔離、只拿到必要工具，控制工具只在執行 Agent 手上，任務狀態與安全規則交給一般程式">8. 多 Agent 設計</a></li>
+        <li><a href="#plan-9" data-sec="9" title="每個任務有唯一識別碼、期限與 lease，15 種狀態記錄每一步，Device State Store 與 Reconciliation Controller 持續比對目標與實際狀態">9. 可靠任務服務</a></li>
+        <li><a href="#plan-10" data-sec="10" title="MCP 回應只作為受理證據，成功一律以讀回的冷氣與風扇狀態判定，功率與環境變化作為輔助">10. 命令後驗證</a></li>
+        <li><a href="#plan-11" data-sec="11" title="八個可能中斷的位置各有恢復方式，恢復時先檢查期限與實際狀態，再決定完成、重試、等待或人工處理">11. 斷線容錯與任務恢復</a></li>
+        <li><a href="#plan-12" data-sec="12" title="以感測與功率時序資料辨識資料中斷、環境變化與控制效果偏離，異常模型暫停時控制照常進行">12. 異常診斷</a></li>
+        <li><a href="#plan-13" data-sec="13" title="手冊 Agent 以 RAG 查文件、Log Agent 查歷史紀錄，回答附來源，控制動作仍需通過 Task API 檢查">13. 手冊查詢與歷史案例</a></li>
+        <li><a href="#plan-14" data-sec="14" title="在 OpenClaw Dashboard 以對話下達指令、查詢時間軸並核准人工處理項目，所有操作留下紀錄">14. 管理介面（OpenClaw Dashboard）</a></li>
+        <li><a href="#plan-15" data-sec="15" title="十二張新資料表分別保存任務、狀態、嘗試、安全決策與 Agent 交付，任務事件只能附加">15. 資料庫設計</a></li>
+        <li><a href="#plan-16" data-sec="16" title="執行前以確定性規則檢查設備、期限、資料新鮮度、衝突與重試次數，結果分為允許、等待、拒絕與人工處理">16. 規則式安全監督與控制限制</a></li>
+        <li><a href="#plan-17" data-sec="17" title="G0 到 G4 每組多加一項機制，再以 20 種故障注入情境比較各機制帶來的差異">17. 實驗設計</a></li>
+        <li><a href="#plan-18" data-sec="18" title="已知風險各有對應處理，例如狀態延遲進入 unknown、舊資料以版本拒絕、LLM 輸出不穩定由伺服器端驗證">18. 風險與處理方式</a></li>
+        <li><a href="#plan-19" data-sec="19" title="服務已在實機上運作，連續控制 30 次中 29 次成功、1 次執行前已符合目標，服務 CPU 平均 1.52%">19. 實作與實測結果</a></li>
+        <li><a href="#plan-20" data-sec="20" title="設計所依據的 OpenClaw、AWS IoT Device Shadow、Kubernetes Controller 與 Runtime Assurance 官方文件">20. 參考資料</a></li>
       </ol>
     </aside>
     <div class="plan">
-      <article class="psec" data-sec="1"><h2>1. 專題摘要</h2><div class="body">
+      <article class="psec" data-sec="1"><h2>1. 專題摘要</h2><div class="gist"><svg class="gi" aria-hidden="true"><use href="#i-doc"/></svg><div><p class="gs">在既有環控設備上加一層地端可靠任務服務，讓 Agent 下達的控制任務在斷線後仍能依設備實際狀態接續</p><div class="gk"><span>既有設備維持原狀</span><span>desired・reported・delta</span><span>六個 Agent</span><span>規則式安全監督</span></div></div></div><div class="body">
 <p>實驗室目前已建置一套環境監測與控制系統，樹莓派透過 MQTT 接收感測及設備資料，Arduino 與繼電器負責風扇控制，紅外線收發器負責冷氣控制，SCD40、DL303 等裝置提供溫度、濕度與二氧化碳濃度資料，Grafana 與資料庫保存並顯示歷史紀錄，Telegram 則提供通知與操作管道。既有查詢及控制功能已封裝成 MCP Server，可供 Agent 呼叫。</p>
 <p>現有功能可完成設備開關，但 MCP 工具回應只代表控制請求已由介面受理。當 MQTT、MCP、資料庫或 Agent 服務中斷時，系統仍需處理命令是否已作用、任務是否應再次執行、排程是否已過期，以及恢復後如何繼續等問題。</p>
 <p>本專題保留既有樹莓派、Arduino、感測器、繼電器、紅外線控制、MQTT 與 MCP Server，新增地端可靠任務服務、Device State Store、Reconciliation Controller、規則式安全監督、多 Agent 協作、異常診斷與以 OpenClaw Dashboard 提供的管理介面。Device State Store 將任務要求記為 <code>desired</code>，將 MQTT 讀回值記為 <code>reported</code>，並以 <code>delta</code> 表示兩者差異。冷氣的 <code>reported</code> 來自 <code>AirConditioner.status</code>，風扇的 <code>reported</code> 來自 <code>fan1</code> 至 <code>fan4</code>，功率、溫度、濕度及二氧化碳濃度則用於判斷控制效果與異常狀況。</p>
 <p>研究以可靠性與狀態協調為主，以規則式安全監督為輔，異常診斷提供額外分析。多 Agent 用於分離協調、執行、驗證、手冊查詢、異常分析與紀錄查詢的職責，任務狀態、去除重複、重試、逾期、恢復與安全限制則由地端的一般程式與資料庫執行。</p>
 </div></article>
-      <article class="psec" data-sec="2" hidden><h2>2. 研究背景與問題</h2><div class="body">
+      <article class="psec" data-sec="2" hidden><h2>2. 研究背景與問題</h2><div class="gist"><svg class="gi" aria-hidden="true"><use href="#i-alert"/></svg><div><p class="gs">MCP 回傳成功不等於設備已動作，斷線、重啟與重複觸發會讓任務遺失、重複或在錯誤時間執行</p><div class="gk"><span>9 種限制情況</span><span>9 項任務活動</span></div></div></div><div class="body">
 <h3>2.1 現有能力</h3>
+<p class="sub">樹莓派、Arduino、紅外線、MCP、Grafana 與 Telegram 已能完成監測與基本控制</p>
 <ul>
 <li>MQTT 可取得環境感測與設備狀態</li>
 <li>Arduino 與繼電器可控制風扇</li>
@@ -734,6 +810,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 <li>既有排程可定時開關冷氣與風扇</li>
 </ul>
 <h3>2.2 現有控制方式的限制</h3>
+<p class="sub">MCP 回應、斷線、重複觸發與多 Agent 都可能讓控制結果偏離預期</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -781,6 +858,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </tbody>
 </table></div>
 <h3>2.3 研究問題的界定</h3>
+<p class="sub">研究範圍是一筆控制任務從建立、驗證到恢復的完整生命週期</p>
 <p>本專題處理的是實體控制任務的可靠執行，新增功能集中在完整任務的下列活動：</p>
 <ol>
 <li>建立具有唯一識別碼與有效期限的控制任務</li>
@@ -794,7 +872,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 <li>保存每次狀態變化、安全決策與 Agent 工具呼叫紀錄</li>
 </ol>
 </div></article>
-      <article class="psec" data-sec="3" hidden><h2>3. 專題定位</h2><div class="body">
+      <article class="psec" data-sec="3" hidden><h2>3. 專題定位</h2><div class="gist"><svg class="gi" aria-hidden="true"><use href="#i-compass"/></svg><div><p class="gs">定位為嵌入式系統與行動計算領域的邊緣智慧控制系統，貢獻集中在狀態保存、斷線恢復與安全監督</p><div class="gk"><span>嵌入式系統</span><span>行動計算</span><span>9 項研究貢獻</span></div></div></div><div class="body">
 <p>本專題定位為嵌入式系統與行動計算領域的邊緣智慧控制系統，嵌入式內容來自感測器、樹莓派、Arduino、繼電器、紅外線控制與實體設備狀態，行動計算內容則包含 OpenClaw Dashboard 管理介面，以及可選配的 Telegram 等第三方通訊軟體。</p>
 <p>研究貢獻集中在下列項目：</p>
 <ul>
@@ -810,7 +888,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </ul>
 <p>OpenClaw 提供多 Agent 隔離、路由與工具限制能力，實際的 Agent 職責、任務狀態與恢復規則則是本專題依現有環控需求所設計。</p>
 </div></article>
-      <article class="psec" data-sec="4" hidden><h2>4. 研究目標</h2><div class="body">
+      <article class="psec" data-sec="4" hidden><h2>4. 研究目標</h2><div class="gist"><svg class="gi" aria-hidden="true"><use href="#i-flag"/></svg><div><p class="gs">九項目標從地端狀態模型、命令後驗證一路到安全監督與多 Agent 權限，最後以故障情境量測成效</p><div class="gk"><span>9 項研究目標</span></div></div></div><div class="body">
 <ol>
 <li>建立地端 Device State Store，保存設備的 <code>desired</code>、<code>reported</code>、<code>delta</code>、版本與觀測時間</li>
 <li>建立 Reconciliation Controller，使中斷後的控制任務可依設備實際狀態接續、等待或安全結束</li>
@@ -823,7 +901,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 <li>透過可重現的斷線與故障情境，量測狀態協調、任務恢復、安全攔截、時效性及資源使用量</li>
 </ol>
 </div></article>
-      <article class="psec" data-sec="5" hidden><h2>5. 研究問題與假設</h2><div class="body">
+      <article class="psec" data-sec="5" hidden><h2>5. 研究問題與假設</h2><div class="gist"><svg class="gi" aria-hidden="true"><use href="#i-question"/></svg><div><p class="gs">六個研究問題各對應一個假設與量測指標，涵蓋狀態協調、任務恢復、重複控制、安全攔截、權限分離與異常偵測</p><div class="gk"><span>RQ1 至 RQ6</span><span>每題附主要指標</span></div></div></div><div class="body">
 <div class="tw"><table>
 <thead>
 <tr>
@@ -873,8 +951,9 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </tbody>
 </table></div>
 </div></article>
-      <article class="psec" data-sec="6" hidden><h2>6. 現有設備、服務與資料</h2><div class="body">
+      <article class="psec" data-sec="6" hidden><h2>6. 現有設備、服務與資料</h2><div class="gist"><svg class="gi" aria-hidden="true"><use href="#i-chip"/></svg><div><p class="gs">硬體與既有服務全部保留，14 天資料快照顯示讀回狀態足以判定控制結果，功率與溫度可作為效果證據</p><div class="gk"><span>9 張資料表</span><span>取樣約 10 秒</span><span>91 筆冷氣切換中 89 筆 60 秒內相符</span><span>冷氣開關功率差約 0.685 kW</span></div></div></div><div class="body">
 <h3>6.1 既有設備與服務</h3>
+<p class="sub">十項既有設備與服務在專題中各自擔任觀測、控制或介面的角色</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -937,6 +1016,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </tbody>
 </table></div>
 <h3>6.2 固定範圍與新增範圍</h3>
+<p class="sub">硬體程式與既有資料流程維持原狀，新增功能都在地端服務層</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -973,6 +1053,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </table></div>
 <p>驗證 Agent 透過新增的唯讀 MQTT 狀態轉接服務取得實際狀態，既有 MCP Server、MQTT topic 與硬體控制邏輯維持原狀。</p>
 <h3>6.3 14 天資料快照</h3>
+<p class="sub">9 張資料表、約 10 秒取樣，部分欄位固定或缺口偏高，使用前需要篩選</p>
 <p>資料來源為 環控資料快照 <code>20260924_070829.7z</code>，涵蓋時間約為 2026 年 9 月 10 日至 9 月 24 日。壓縮檔內 9 個資料檔的 SHA-256 驗證均相符。這些結果的適用範圍限於本次快照，可用於規劃前處理、建立基準與設計實驗。</p>
 <div class="tw"><table>
 <thead>
@@ -1043,6 +1124,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 <p>多數資料表的主要取樣間隔約為 10 秒。估計缺口比例約為 2% 至 8%，<code>BackDoor2706</code> 約為 27%，且曾出現多小時缺口，因此模型輸入需包含缺值遮罩、連續資料長度及資料新鮮度。</p>
 <p>本次快照中的既有資料表保存感測、設備狀態與冷氣切換紀錄，任務識別碼、目標狀態、有效期限、重試次數、恢復決策、Agent 角色與控制結果等欄位需由可靠任務服務的新資料表補充。</p>
 <h3>6.4 冷氣與風扇狀態觀察</h3>
+<p class="sub">冷氣切換後 60 秒內大多讀得到相符狀態，功率與溫度變化可作為效果證據</p>
 <ul>
 <li>91 筆冷氣切換紀錄中，89 筆在 60 秒內讀到相符的 <code>AirConditioner.status</code>，2 筆未相符</li>
 <li>冷氣實際狀態為 1 時，總功率平均約為 3.828 kW，狀態為 0 時平均約為 3.143 kW，平均差約為 0.685 kW</li>
@@ -1056,13 +1138,14 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 <p>因此，冷氣與風扇的實際讀回狀態負責判定控制結果，功率與環境變化負責提供效果證據。二氧化碳濃度受人員活動、空間交換與感測位置影響，適合做趨勢分析，風扇控制成功則由實際讀回狀態判定。</p>
 <figure><div class="img"><img src="img/AcSwitchPowerTemperature.png" alt="冷氣開關與功率、溫度變化" loading="lazy"></div><figcaption>冷氣開關與功率、溫度變化</figcaption></figure>
 </div></article>
-      <article class="psec" data-sec="7" hidden><h2>7. 整體系統架構</h2><div class="body">
+      <article class="psec" data-sec="7" hidden><h2>7. 整體系統架構</h2><div class="gist"><svg class="gi" aria-hidden="true"><use href="#i-arch"/></svg><div><p class="gs">排程與對話建立任務，地端服務決定下一步，安全監督通過後才由執行 Agent 呼叫既有 MCP Server</p><div class="gk"><span>OpenClaw Automations</span><span>Task API</span><span>Reconciliation Controller</span></div></div></div><div class="body">
 <figure><div class="img"><img src="img/FullSystemArchitectureNoIp.png" alt="整體系統架構" loading="lazy"></div><figcaption>整體系統架構</figcaption></figure>
 <p>OpenClaw Automations 負責保存排程及喚醒 Main Agent，Task API 記錄 <code>automation_id</code>，並依排程識別碼與預定觸發時間產生地端 <code>automation_run_id</code>，再建立 <code>task_id</code>。地端可靠任務服務負責控制任務的生命週期，Device State Store 保存目標狀態與實際狀態，Reconciliation Controller 決定下一步，安全監督通過後才交由執行 Agent 呼叫既有 MCP Server。外部網路、雲端模型或 Agent 暫時中斷時，已建立的任務仍由地端服務保存並重新評估。</p>
 </div></article>
-      <article class="psec" data-sec="8" hidden><h2>8. 多 Agent 設計</h2><div class="body">
+      <article class="psec" data-sec="8" hidden><h2>8. 多 Agent 設計</h2><div class="gist"><svg class="gi" aria-hidden="true"><use href="#i-agents"/></svg><div><p class="gs">六個 Agent 各自隔離、只拿到必要工具，控制工具只在執行 Agent 手上，任務狀態與安全規則交給一般程式</p><div class="gk"><span>6 個 Agent</span><span>8 種交付資料</span><span>per-agent 工具政策</span></div></div></div><div class="body">
 <p>OpenClaw 的多 Agent 功能提供個別工作空間、狀態目錄、session 紀錄、sandbox 與 per-agent 工具政策。本專題配置六個具獨立職責的 Agent，並將設備控制工具集中於執行 Agent。可靠任務服務、Device State Store、Reconciliation Controller 與規則式安全監督屬於地端一般程式，負責確定性的狀態與安全規則。</p>
 <h3>8.1 Agent 責任與任務</h3>
+<p class="sub">每個 Agent 的觸發來源、輸入輸出與失效處理都事先定義</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1126,6 +1209,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </tbody>
 </table></div>
 <h3>8.2 工具與資料權限</h3>
+<p class="sub">控制工具只配給執行 Agent，其餘 Agent 以唯讀或限定寫入為主</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1204,6 +1288,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </table></div>
 <p>OpenClaw 以 <code>agents.entries.*.tools.allow</code> 與 <code>agents.entries.*.tools.deny</code> 配置每個 Agent 的工具政策。唯讀 Agent 的政策同時限制 <code>exec</code>、<code>process</code>、檔案修改工具與環控 MCP 控制工具，避免 shell 類工具繞過唯讀介面。執行 Agent 只取得必要的環控 MCP 工具及執行結果回報 API，Main Agent 只透過 Task API 建立控制意圖。</p>
 <h3>8.3 各情境分工</h3>
+<p class="sub">七種情境下六個 Agent 各自負責的工作</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1283,6 +1368,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </tbody>
 </table></div>
 <h3>8.4 Agent 交付資料</h3>
+<p class="sub">Agent 之間傳遞八種結構化資料，欄位由 API 驗證</p>
 <p>Agent 之間傳遞結構化交付資料，自然語言只用於使用者說明與文件摘要。</p>
 <div class="tw"><table>
 <thead>
@@ -1355,6 +1441,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </table></div>
 <p>Task API 與各限定寫入 API 驗證欄位、角色、關聯識別碼與有效期限。Agent 回傳的自由文字內容保存為說明，任務狀態與設備狀態只接受結構化欄位更新。</p>
 <h3>8.5 確定性規則的責任範圍</h3>
+<p class="sub">去除重複、期限、重試、狀態轉移與安全決策全部由一般程式執行</p>
 <p>以下規則由一般程式與資料庫執行：</p>
 <ul>
 <li><code>task_id</code> 唯一性</li>
@@ -1372,6 +1459,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </ul>
 <p>LLM Agent 負責理解需求、執行受限工具、選擇查詢項目、整理診斷線索與產生說明。任務狀態修改、冪等判定、狀態協調及安全決策交由地端的一般程式執行。</p>
 <h3>8.6 Agent 故障隔離</h3>
+<p class="sub">任一 Agent 失效時，已建立的控制任務仍由地端服務繼續</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1415,8 +1503,9 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </table></div>
 <p>各 Agent 使用個別執行紀錄，工具輸入與輸出依敏感程度遮蔽。手冊、異常與 Log Agent 採唯讀資料來源，執行 Agent 只能處理安全監督回傳 <code>allow</code> 且仍在有效期限內的 Execution Permit，驗證 Agent 只能建立 State Read Request 及引用 MQTT State Adapter 產生的 Observation。</p>
 </div></article>
-      <article class="psec" data-sec="9" hidden><h2>9. 可靠任務服務</h2><div class="body">
+      <article class="psec" data-sec="9" hidden><h2>9. 可靠任務服務</h2><div class="gist"><svg class="gi" aria-hidden="true"><use href="#i-db"/></svg><div><p class="gs">每個任務有唯一識別碼、期限與 lease，15 種狀態記錄每一步，Device State Store 與 Reconciliation Controller 持續比對目標與實際狀態</p><div class="gk"><span>15 種任務狀態</span><span>task_id 去除重複</span><span>同設備 lease 互斥</span></div></div></div><div class="body">
 <h3>9.1 任務資料欄位</h3>
+<p class="sub">任務欄位涵蓋識別碼、目標狀態、期限、嘗試次數與執行權</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1505,6 +1594,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </table></div>
 <p>任務狀態轉移另存事件表，至少包含事件識別碼、<code>task_id</code>、前一狀態、下一狀態、原因代碼、執行者與時間戳記。Agent 工具呼叫紀錄與任務事件分開保存，狀態判定只採用結構化欄位。</p>
 <h3>9.2 任務狀態</h3>
+<p class="sub">15 種狀態描述任務從建立到結束的每一個位置</p>
 <p>以下狀態名稱是本專題依現有控制流程定義的實作狀態，MQTT、MCP 與 OpenClaw 各自沿用其官方規格及名詞。</p>
 <div class="tw"><table>
 <thead>
@@ -1593,9 +1683,11 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </tbody>
 </table></div>
 <h3>9.3 基本狀態轉移</h3>
+<p class="sub">狀態之間的合法轉移，包含中斷、錯誤與人工處理的路徑</p>
 <figure><div class="img"><img src="img/TaskStateTransitionCurrent.png" alt="任務狀態轉移" loading="lazy"></div><figcaption>任務狀態轉移</figcaption></figure>
 <p>圖中除基本流程外，另含 9.2 所述的驗證期間中斷、MCP 明確錯誤與人工處理轉移。<code>created</code>、<code>verifying</code>、<code>unknown</code>、<code>interrupted</code>、<code>recovering</code> 與 <code>manual_review</code> 另可因取消要求進入 <code>cancelled</code>，<code>executing</code> 與 <code>accepted</code> 的命令已送出，不接受取消。</p>
 <h3>9.4 同設備互斥與冪等</h3>
+<p class="sub">唯一 task_id、同設備 lease 與執行前讀取狀態，三者一起避免重複控制</p>
 <ul>
 <li>每個任務使用唯一 <code>task_id</code></li>
 <li>同一設備同一時間只允許一個控制任務持有有效執行權</li>
@@ -1607,6 +1699,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 <li>相反目標的任務依建立時間、優先序與有效期限排序，衝突時顯示人工處理項目</li>
 </ul>
 <h3>9.5 Device State Store</h3>
+<p class="sub">每台設備一份 desired、reported、delta 與版本，資料保存在地端</p>
 <p>Device State Store 參考 AWS IoT Device Shadow 的狀態模型，實際資料保存在地端資料庫，系統無須依賴 AWS IoT Core 才能運作。</p>
 <div class="tw"><table>
 <thead>
@@ -1667,6 +1760,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 <p>MQTT State Adapter 讀取環控 API 的即時感測快取（<code>/sensor</code>，資料來源為 MQTT），各來源的 <code>updated_at</code> 作為 <code>observed_at</code>，冷氣的 <code>reported</code> 取自 <code>air_condition</code>，風扇取自前門（2 號設備）與後門（1 號設備）各兩顆風扇的 <code>fan_0</code>、<code>fan_1</code>。</p>
 <p><code>version</code> 是本專題地端狀態文件的遞增版本，用於拒絕過舊更新及保存更新順序。它參考 Device Shadow 的版本概念，並非 AWS 服務產生的版本。<code>reported_at</code> 表示系統寫入時間，<code>observed_at</code> 表示設備狀態的觀測時間，兩者分開保存以判斷資料延遲。</p>
 <h3>9.6 Reconciliation Controller</h3>
+<p class="sub">持續比較目標與實際狀態，依資料新鮮度、期限與重試次數決定下一步</p>
 <p>Reconciliation Controller 持續觀察未完成任務與 Device State Store：</p>
 <ol>
 <li><code>desired</code> 與有效 <code>reported</code> 相同時，將新任務標記為 <code>already_satisfied</code>，已執行任務標記為 <code>succeeded</code></li>
@@ -1678,8 +1772,9 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </ol>
 <p>Reconciliation Controller 採地端常駐服務執行，外部網路、雲端模型或 Agent 中斷時仍可保存既有任務並等待必要資源恢復。MCP 到設備的控制路徑中斷時，控制任務維持保存狀態，路徑恢復後先更新 <code>reported</code>，再決定是否仍需送出命令。</p>
 </div></article>
-      <article class="psec" data-sec="10" hidden><h2>10. 命令後驗證</h2><div class="body">
+      <article class="psec" data-sec="10" hidden><h2>10. 命令後驗證</h2><div class="gist"><svg class="gi" aria-hidden="true"><use href="#i-check"/></svg><div><p class="gs">MCP 回應只作為受理證據，成功一律以讀回的冷氣與風扇狀態判定，功率與環境變化作為輔助</p><div class="gk"><span>AirConditioner.status</span><span>fan1 至 fan4</span><span>資料新鮮度</span></div></div></div><div class="body">
 <h3>10.1 證據分工</h3>
+<p class="sub">MCP 回應證明受理，讀回狀態證明成功，功率與環境作為輔助證據</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1717,6 +1812,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </tbody>
 </table></div>
 <h3>10.2 冷氣驗證流程</h3>
+<p class="sub">冷氣以 AirConditioner.status 在驗證期限內確認是否切換</p>
 <ol>
 <li>執行前讀取最新 <code>AirConditioner.status</code> 及其時間戳記</li>
 <li>實際狀態已符合 <code>desired_state</code> 時，將任務標記為 <code>already_satisfied</code></li>
@@ -1729,6 +1825,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </ol>
 <p>功率與溫度變化記錄在任務效果欄位中。功率偏離預期變化時產生診斷事件，設備實際狀態仍由讀回欄位保存。</p>
 <h3>10.3 風扇驗證流程</h3>
+<p class="sub">風扇以群組內各風扇的讀回狀態判定，部分成功時轉人工處理</p>
 <ol>
 <li>依現場配線建立風扇群組與 <code>fan1</code> 至 <code>fan4</code> 的對應關係</li>
 <li>執行前讀取目標群組內各風扇的最新狀態及時間戳記</li>
@@ -1740,10 +1837,12 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </ol>
 <p>二氧化碳濃度趨勢用於觀察通風效果。人員活動、門窗狀態與感測位置也會影響數值，因此控制成功仍以風扇實際讀回狀態為準。</p>
 <h3>10.4 資料新鮮度</h3>
+<p class="sub">狀態值與時間戳記一起檢查，過舊的資料不用來判定成功</p>
 <p>每筆狀態驗證都需同時檢查值與時間戳記。狀態資料早於命令、超過允許時間或處於已知資料缺口時，系統將其標記為陳舊資料，並維持 <code>verifying</code>、進入 <code>unknown</code> 或轉交人工處理。</p>
 </div></article>
-      <article class="psec" data-sec="11" hidden><h2>11. 斷線容錯與任務恢復</h2><div class="body">
+      <article class="psec" data-sec="11" hidden><h2>11. 斷線容錯與任務恢復</h2><div class="gist"><svg class="gi" aria-hidden="true"><use href="#i-plug"/></svg><div><p class="gs">八個可能中斷的位置各有恢復方式，恢復時先檢查期限與實際狀態，再決定完成、重試、等待或人工處理</p><div class="gk"><span>8 個中斷位置</span><span>automation_run_id</span><span>補償排程</span></div></div></div><div class="body">
 <h3>11.1 可能中斷的位置</h3>
+<p class="sub">八個可能中斷的位置與各自的恢復方式</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1796,8 +1895,10 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </tbody>
 </table></div>
 <h3>11.2 恢復決策</h3>
+<p class="sub">恢復時依取消與期限、資料有效性、delta、重試上限依序判斷</p>
 <figure><div class="img"><img src="img/RecoveryDecisionFlowCurrent.png" alt="斷線恢復決策流程" loading="lazy"></div><figcaption>斷線恢復決策流程</figcaption></figure>
 <h3>11.3 排程續行</h3>
+<p class="sub">排程以 automation_run_id 去除重複，恢復後依時間與期限決定等待、執行或逾期</p>
 <p>OpenClaw Automations 保存排程並在指定時間喚醒 Main Agent。Task API 依 <code>automation_id</code> 與預定觸發時間產生地端 <code>automation_run_id</code>，並以該識別碼建立或取回控制任務。地端 Worker 依 <code>scheduled_at</code> 執行，服務重新啟動後查詢尚未完成的任務：</p>
 <ul>
 <li><code>scheduled_at</code> 尚未到達時，維持等待</li>
@@ -1807,12 +1908,15 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 <li>相同設備已有執行中任務時，等待既有 lease 結束或依衝突規則處理</li>
 </ul>
 <h3>11.4 補償排程</h3>
+<p class="sub">補償排程重新評估未完成的任務</p>
 <p>補償排程會重新評估未完成任務。每次恢復都重新檢查期限、實際狀態、嘗試次數與衝突任務，再決定完成、重試、等待或人工處理。</p>
 </div></article>
-      <article class="psec" data-sec="12" hidden><h2>12. 異常診斷</h2><div class="body">
+      <article class="psec" data-sec="12" hidden><h2>12. 異常診斷</h2><div class="gist"><svg class="gi" aria-hidden="true"><use href="#i-wave"/></svg><div><p class="gs">以感測與功率時序資料辨識資料中斷、環境變化與控制效果偏離，異常模型暫停時控制照常進行</p><div class="gk"><span>規則基準</span><span>LSTM</span><span>Precision・Recall・F1</span></div></div></div><div class="body">
 <h3>12.1 定位</h3>
+<p class="sub">異常診斷提供分析線索，設備控制仍由執行 Agent 處理</p>
 <p>異常診斷協助辨識資料中斷、環境變化與控制效果偏離，可靠任務服務可在異常模型暫停時依設備實際狀態完成控制。異常 Agent 的輸出是異常分數、時間區段、相關感測欄位與歷史案例，設備控制交由執行 Agent 處理。</p>
 <h3>12.2 可用資料與限制</h3>
+<p class="sub">可用資料包含環境、功率與設備狀態，固定欄位與缺口另外處理</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1852,6 +1956,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </tbody>
 </table></div>
 <h3>12.3 建模方式</h3>
+<p class="sub">先建立規則基準，再以 LSTM 比較 Precision、Recall 與 F1</p>
 <ol>
 <li>將原始資料依固定時間間隔重取樣</li>
 <li>標示缺值、陳舊資料、固定值與離群值</li>
@@ -1862,6 +1967,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </ol>
 <p>模型訓練資料需依時間切分訓練集、驗證集與測試集，避免相鄰資料同時出現在訓練與測試階段。感測器故障、資料中斷、冷氣效果偏離與環境異常分開標註，避免將不同事件合併成單一類別。</p>
 <h3>12.4 異常事件範例</h3>
+<p class="sub">六種典型異常事件，例如冷氣切換後功率沒有相對應的變化</p>
 <ul>
 <li>冷氣實際狀態已切換，但功率在觀察窗內未出現相對應變化</li>
 <li>冷氣運轉一段時間後，溫度趨勢與歷史正常範圍差異過大</li>
@@ -1871,13 +1977,14 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 <li>感測欄位長時間固定在相同值</li>
 </ul>
 </div></article>
-      <article class="psec" data-sec="13" hidden><h2>13. 手冊查詢與歷史案例</h2><div class="body">
+      <article class="psec" data-sec="13" hidden><h2>13. 手冊查詢與歷史案例</h2><div class="gist"><svg class="gi" aria-hidden="true"><use href="#i-book"/></svg><div><p class="gs">手冊 Agent 以 RAG 查文件、Log Agent 查歷史紀錄，回答附來源，控制動作仍需通過 Task API 檢查</p><div class="gk"><span>RAG</span><span>附來源與片段識別碼</span></div></div></div><div class="body">
 <p>手冊 Agent 透過 RAG 查詢設備操作文件、感測器規格、MCP 工具說明與實驗室處理流程。Log Agent 查詢近期任務、狀態變化、錯誤原因、過去異常與人工處理結果。Main Agent 將兩者與異常 Agent 的分析一起整理成通知。</p>
 <p>RAG 回答需保留來源文件、章節與檢索片段識別碼，歷史案例則保留事件識別碼與時間範圍。文件內容提供診斷參考，控制動作仍需通過 Task API 的設備、權限、期限及狀態檢查。</p>
 </div></article>
-      <article class="psec" data-sec="14" hidden><h2>14. 管理介面（OpenClaw Dashboard）</h2><div class="body">
+      <article class="psec" data-sec="14" hidden><h2>14. 管理介面（OpenClaw Dashboard）</h2><div class="gist"><svg class="gi" aria-hidden="true"><use href="#i-screen"/></svg><div><p class="gs">在 OpenClaw Dashboard 以對話下達指令、查詢時間軸並核准人工處理項目，所有操作留下紀錄</p><div class="gk"><span>即時總覽</span><span>任務時間軸</span><span>核准請求</span></div></div></div><div class="body">
 <p>OpenClaw Dashboard 作為管理介面，使用者在對話中向 Main Agent 提出控制需求與查詢，Main Agent 經 Task API 的限定工具取得資料，Log Agent 與異常 Agent 提供時間軸與異常摘要，人工處理項目以 Dashboard 的核准請求完成。Telegram 等第三方通訊軟體可作為選配的另一入口，通知內容與 Dashboard 相同。</p>
 <h3>14.1 即時總覽</h3>
+<p class="sub">一個畫面看設備實際狀態、delta、環境數值與各服務的連線狀態</p>
 <ul>
 <li>冷氣與各風扇的最新實際狀態及資料時間</li>
 <li>每個設備的 <code>desired</code>、<code>reported</code>、<code>delta</code> 與地端版本</li>
@@ -1886,6 +1993,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 <li>執行中、等待驗證、結果未知及人工處理任務數量</li>
 </ul>
 <h3>14.2 任務時間軸</h3>
+<p class="sub">依序呈現任務每一次狀態轉移、決策與 Agent 交付</p>
 <ul>
 <li>顯示 <code>task_id</code>、<code>automation_run_id</code>、來源、目標設備、目標狀態、建立時間及有效期限</li>
 <li>依序顯示任務狀態轉移、執行 Agent、MCP 回應、實際狀態與重試紀錄</li>
@@ -1896,6 +2004,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 <li>顯示斷線位置、恢復時間及最終決策</li>
 </ul>
 <h3>14.3 異常與診斷</h3>
+<p class="sub">異常分數、時間區段與手冊、歷史案例並列呈現</p>
 <ul>
 <li>顯示異常分數、時間區段、影響欄位與資料完整性</li>
 <li>依時間區段整理設備狀態、控制任務與功率或環境趨勢</li>
@@ -1903,6 +2012,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 <li>提供確認、註記與解除告警的入口，並可建立人工控制任務</li>
 </ul>
 <h3>14.4 權限與稽核</h3>
+<p class="sub">高風險動作需人員確認，人工操作與安全決策全部留下紀錄</p>
 <ul>
 <li>Dashboard 操作者經 OpenClaw Gateway 驗證，Agent 建立的任務一律以 operator 角色進入安全監督</li>
 <li>關冷氣、冷氣溫度超出自主範圍與指定風扇方向等高風險動作需人員確認，<code>manual_review</code> 任務的重試、確認後重試或結案以 Dashboard 的核准請求執行</li>
@@ -1912,8 +2022,9 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 <li>安全決策保存規則版本、結果、原因代碼與耗時</li>
 </ul>
 </div></article>
-      <article class="psec" data-sec="15" hidden><h2>15. 資料庫設計</h2><div class="body">
+      <article class="psec" data-sec="15" hidden><h2>15. 資料庫設計</h2><div class="gist"><svg class="gi" aria-hidden="true"><use href="#i-table"/></svg><div><p class="gs">十二張新資料表分別保存任務、狀態、嘗試、安全決策與 Agent 交付，任務事件只能附加</p><div class="gk"><span>12 張資料表</span><span>migration 管理</span><span>附加式事件</span></div></div></div><div class="body">
 <h3>15.1 新增資料表</h3>
+<p class="sub">十二張新資料表對應任務、狀態、嘗試、安全、異常與 Agent</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -1973,6 +2084,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </tbody>
 </table></div>
 <h3>15.2 查詢與索引</h3>
+<p class="sub">索引對應排程、互斥、去除重複與時間軸等主要查詢</p>
 <ul>
 <li><code>control_tasks(status, scheduled_at)</code> 支援排程及恢復 Worker</li>
 <li><code>control_tasks(device_id, status)</code> 支援同設備互斥</li>
@@ -1987,9 +2099,10 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </ul>
 <p>資料庫結構變更以 migration 管理，任務事件採附加方式保存，完成狀態的修改需留下新的事件紀錄。</p>
 </div></article>
-      <article class="psec" data-sec="16" hidden><h2>16. 規則式安全監督與控制限制</h2><div class="body">
+      <article class="psec" data-sec="16" hidden><h2>16. 規則式安全監督與控制限制</h2><div class="gist"><svg class="gi" aria-hidden="true"><use href="#i-shield"/></svg><div><p class="gs">執行前以確定性規則檢查設備、期限、資料新鮮度、衝突與重試次數，結果分為允許、等待、拒絕與人工處理</p><div class="gk"><span>allow</span><span>wait</span><span>reject</span><span>manual_review</span></div></div></div><div class="body">
 <p>安全監督位於 Reconciliation Controller 與執行 Agent 之間，採一般程式執行確定性規則。設計參考 Runtime Assurance 與 Simplex 架構中以可信任監督元件限制複雜元件輸出的概念。本專題研究範圍限於規則式執行前檢查與故障注入實驗。</p>
 <h3>16.1 檢查項目</h3>
+<p class="sub">九項執行前檢查，從設備允許清單到操作者權限</p>
 <ul>
 <li><code>device_id</code> 與目標動作位於允許清單</li>
 <li>任務仍在 <code>scheduled_at</code> 與 <code>expires_at</code> 的有效範圍內</li>
@@ -2002,6 +2115,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 <li>執行 Agent、操作者與觸發來源具備對應權限</li>
 </ul>
 <h3>16.2 決策結果</h3>
+<p class="sub">四種決策與各自的任務處理方式</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -2034,6 +2148,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </tbody>
 </table></div>
 <h3>16.3 權限與紀錄</h3>
+<p class="sub">控制工具集中、設備允許清單與完整紀錄構成權限邊界</p>
 <ul>
 <li>控制工具只配置給執行 Agent</li>
 <li>Task API 使用設備與動作允許清單</li>
@@ -2045,9 +2160,10 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 <li>紀錄中的密碼、Token、連線字串與敏感內容需遮蔽</li>
 </ul>
 </div></article>
-      <article class="psec" data-sec="17" hidden><h2>17. 實驗設計</h2><div class="body">
+      <article class="psec" data-sec="17" hidden><h2>17. 實驗設計</h2><div class="gist"><svg class="gi" aria-hidden="true"><use href="#i-flask"/></svg><div><p class="gs">G0 到 G4 每組多加一項機制，再以 20 種故障注入情境比較各機制帶來的差異</p><div class="gk"><span>G0 至 G4</span><span>20 種故障情境</span><span>6 類評估指標</span></div></div></div><div class="body">
 <p>以下 G0 至 G4 是本專題自訂的實驗組別，用於分別量測命令後驗證、可靠性與狀態協調、安全監督及多 Agent 權限分離帶來的差異。這些組別是專題實驗安排，並非既有文獻的分類法。</p>
 <h3>17.1 實驗組別</h3>
+<p class="sub">G0 到 G4 每組只多加一項機制，用來分離各機制的效果</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -2086,6 +2202,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </table></div>
 <p>異常診斷使用獨立的時間序列訓練、驗證與測試資料評估，避免把模型效果與可靠控制實驗混為同一變因。</p>
 <h3>17.2 故障注入情境</h3>
+<p class="sub">20 種故障注入情境與預期的系統行為</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -2199,6 +2316,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </table></div>
 <p>未授權、衝突與逾期命令的故障注入以測試用設備、模擬狀態或 MCP 測試轉接層執行，實體設備只接收已確認符合現場限制的測試命令。</p>
 <h3>17.3 重複次數與資料切分</h3>
+<p class="sub">可靠性情境以重複測試量測，異常模型依時間順序切分資料</p>
 <ul>
 <li>每個可靠性情境至少重複 30 次，再依初步變異程度調整樣本數</li>
 <li>控制測試記錄命令時間、MCP 回應時間、狀態確認時間與最終結果</li>
@@ -2207,6 +2325,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 <li>實驗使用相同設備、網路與軟體版本，變更項目記錄於實驗紀錄</li>
 </ul>
 <h3>17.4 評估指標</h3>
+<p class="sub">六類評估指標，從任務完成率到地端資源使用量</p>
 <h4>可靠控制</h4>
 <ul>
 <li>任務完成率</li>
@@ -2262,7 +2381,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 <li>Agent 與模型推論時間</li>
 </ul>
 </div></article>
-      <article class="psec" data-sec="18" hidden><h2>18. 風險與處理方式</h2><div class="body">
+      <article class="psec" data-sec="18" hidden><h2>18. 風險與處理方式</h2><div class="gist"><svg class="gi" aria-hidden="true"><use href="#i-alert"/></svg><div><p class="gs">已知風險各有對應處理，例如狀態延遲進入 unknown、舊資料以版本拒絕、LLM 輸出不穩定由伺服器端驗證</p><div class="gk"><span>11 項風險</span></div></div></div><div class="body">
 <div class="tw"><table>
 <thead>
 <tr>
@@ -2330,9 +2449,10 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </tbody>
 </table></div>
 </div></article>
-      <article class="psec" data-sec="19" hidden><h2>19. 實作與實測結果</h2><div class="body">
+      <article class="psec" data-sec="19" hidden><h2>19. 實作與實測結果</h2><div class="gist"><svg class="gi" aria-hidden="true"><use href="#i-chart"/></svg><div><p class="gs">服務已在實機上運作，連續控制 30 次中 29 次成功、1 次執行前已符合目標，服務 CPU 平均 1.52%</p><div class="gk"><span>33 個測試</span><span>平均 9.1 秒</span><span>記憶體約 112 MB</span><span>7 種故障注入</span></div></div></div><div class="body">
 <p>實測設備為後門風扇（<code>fan_back</code>）、前後門風扇（<code>fan_both</code>）與冷氣，狀態以 MQTT獨立觀測。Agent 模式使用 <code>gemma4:31b</code>，預設不開啟推論思考。</p>
 <h3>19.1 實作內容</h3>
+<p class="sub">可靠任務服務、兩種執行模式、六個 Agent、管理介面與 33 個測試</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -2368,6 +2488,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </tbody>
 </table></div>
 <h3>19.2 結果摘要</h3>
+<p class="sub">實機重複控制、資源用量、電流效果與外部狀態變化的量測結果</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -2415,6 +2536,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </tbody>
 </table></div>
 <h3>19.3 Agent 模式故障注入（gemma4:31b，後門風扇）</h3>
+<p class="sub">七種故障注入情境在 Agent 模式下的實機結果</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -2462,7 +2584,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 </tbody>
 </table></div>
 </div></article>
-      <article class="psec" data-sec="20" hidden><h2>20. 參考資料</h2><div class="body">
+      <article class="psec" data-sec="20" hidden><h2>20. 參考資料</h2><div class="gist"><svg class="gi" aria-hidden="true"><use href="#i-link"/></svg><div><p class="gs">設計所依據的 OpenClaw、AWS IoT Device Shadow、Kubernetes Controller 與 Runtime Assurance 官方文件</p><div class="gk"><span>10 份文件</span></div></div></div><div class="body">
 <ul>
 <li><a href="https://docs.openclaw.ai/concepts/multi-agent">OpenClaw Multi-Agent Routing</a></li>
 <li><a href="https://docs.openclaw.ai/tools/multi-agent-sandbox-tools">OpenClaw Multi-Agent Sandbox and Tools</a></li>
@@ -2482,6 +2604,10 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
         <button type="button" id="pnext">下一節</button>
       </div>
     </div>
+    <aside class="side outline" aria-label="本節段落">
+      <div class="kicker">本節段落</div>
+      <ol id="outline"></ol>
+    </aside>
   </div>
 </section>
 
@@ -2514,7 +2640,7 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
     n=Math.max(1,Math.min(chs.length,n||1));cur.ch=n;
     chs.forEach(function(c){c.hidden=(+c.dataset.ch!==n)});
     chips.forEach(function(c){c.setAttribute('aria-selected',+c.dataset.ch===n?'true':'false')});
-    var on=chips[n-1]; if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'nearest'});
+    var on=chips[n-1], bar=on&&on.parentNode; if(bar&&bar.scrollWidth>bar.clientWidth+4)bar.scrollLeft=on.offsetLeft-bar.offsetLeft-16;
     $('#ovpos').textContent=n+' / '+chs.length;
     $('#ovprev').disabled=(n===1);$('#ovnext').disabled=(n===chs.length);
     resetAnim(chs[n-1]);
@@ -2527,6 +2653,15 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
     if(sel)sel.value=cur.sec;
     $('#ppos').textContent=(idx+1)+' / '+secs.length;
     $('#pprev').disabled=(idx===0);$('#pnext').disabled=(idx===secs.length-1);
+    var ol=$('#outline'); ol.innerHTML='';
+    var hs=$$('h3',secs[idx]);
+    if(!hs.length){var li0=document.createElement('li');li0.className='none';li0.textContent='本節沒有小節';ol.appendChild(li0)}
+    hs.forEach(function(h,i){
+      var sub=h.nextElementSibling, a=document.createElement('a'), li=document.createElement('li');
+      a.href='#plan-'+cur.sec; a.innerHTML='<b></b><span></span>';
+      a.firstChild.textContent=h.textContent; a.lastChild.textContent=(sub&&sub.classList.contains('sub'))?sub.textContent:'';
+      a.addEventListener('click',function(e){e.preventDefault();h.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
+      li.appendChild(a); ol.appendChild(li)});
   }
   function route(){
     var h=decodeURIComponent(location.hash.replace(/^#/,''))||'overview';
@@ -2568,8 +2703,9 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
   filterQ();
 
   /* 名詞篩選 */
-  var ts=$$('#tlist > div'), tin=$('#tsearch');
-  function filterT(){var t=(tin.value||'').trim().toLowerCase(),n=0;ts.forEach(function(d){var ok=!t||d.textContent.toLowerCase().indexOf(t)>=0;d.hidden=!ok;if(ok)n++});$('#tcount').textContent='共 '+n+' 個名詞';$('#tempty').hidden=n>0}
+  var ts=$$('#tlist .term'), tin=$('#tsearch'), tcat='all';
+  function filterT(){var q=(tin.value||'').trim().toLowerCase(),n=0;ts.forEach(function(d){var ok=(tcat==='all'||d.dataset.cat===tcat)&&(!q||d.textContent.toLowerCase().indexOf(q)>=0);d.hidden=!ok;if(ok)n++});$('#tcount').textContent='共 '+n+' 個名詞';$('#tempty').hidden=n>0}
+  $$('#tcats .chip').forEach(function(b){b.addEventListener('click',function(){tcat=b.dataset.cat;$$('#tcats .chip').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});filterT()})});
   tin.addEventListener('input',filterT);filterT();
 
   /* 圖片放大 */
