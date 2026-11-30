@@ -133,13 +133,19 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
 
 /* 問答 */
 .qlist{display:grid;gap:8px}
-.qa{background:var(--card);border:1px solid var(--line);border-radius:14px}
-.qa summary{cursor:pointer;list-style:none;padding:12px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:baseline;font-weight:700;font-size:16px}
+.qa{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,var(--line));border-radius:14px}
+.qa:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--line));border-left-color:var(--c)}
+.qa[open]{background:color-mix(in srgb,var(--c) 6%,var(--card));border-color:color-mix(in srgb,var(--c) 40%,var(--line));border-left-color:var(--c)}
+.qa summary{cursor:pointer;list-style:none;padding:12px 16px;display:grid;grid-template-columns:auto auto 1fr auto;gap:10px;align-items:center;font-weight:700;font-size:16px}
 .qa summary::-webkit-details-marker{display:none}
-.qa summary .tag{font-size:12px;font-weight:700;color:var(--muted);background:var(--soft);border-radius:6px;padding:1px 7px;white-space:nowrap}
-.qa summary::after{content:"+";font-family:var(--mono);color:var(--muted)}
+.qa summary .qn{font-family:var(--mono);font-size:13px;font-weight:900;color:var(--c);min-width:3ch}
+.qa summary .tag{font-size:12px;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--c) 18%,var(--card));border-radius:99px;padding:2px 9px;white-space:nowrap}
+.qa summary .qt{line-height:1.5}
+.qa summary::after{content:"+";font-family:var(--mono);font-size:18px;color:var(--c);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,var(--card))}
 .qa[open] summary::after{content:"−"}
-.qa p{margin:0;padding:0 16px 14px;color:var(--ink);line-height:1.75}
+.qa p{margin:0 16px 14px;padding:10px 14px;border-radius:10px;background:var(--card);border:1px solid color-mix(in srgb,var(--c) 25%,var(--line));color:var(--ink);line-height:1.8}
+.qa p strong{display:block;margin-bottom:4px;padding-left:10px;border-left:3px solid var(--c);font-size:16px}
+@media (max-width:640px){.qa summary{grid-template-columns:auto 1fr auto}.qa summary .tag{display:none}}
 .empty{color:var(--muted);margin:0}
 
 /* 名詞 */
@@ -650,54 +656,54 @@ dialog.lb .close{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right
     <aside class="side">
       <input class="search" type="search" id="qsearch" placeholder="搜尋問題或答案" aria-label="搜尋問題或答案">
       <div class="vchips" id="qcats">
-        <button class="chip" data-cat="all" aria-selected="true">全部<span class="c">36</span></button>
-        <button class="chip" data-cat="c1" aria-selected="false">系統概念<span class="c">4</span></button>
-        <button class="chip" data-cat="c2" aria-selected="false">斷線、斷電與重啟<span class="c">8</span></button>
-        <button class="chip" data-cat="c3" aria-selected="false">多 Agent 協作<span class="c">4</span></button>
-        <button class="chip" data-cat="c4" aria-selected="false">安全<span class="c">7</span></button>
-        <button class="chip" data-cat="c5" aria-selected="false">模型與資料<span class="c">8</span></button>
-        <button class="chip" data-cat="c6" aria-selected="false">實驗與應用<span class="c">5</span></button>
+        <button class="chip" data-cat="all" aria-selected="true"><span class="l">全部</span><span class="c">36</span></button>
+        <button class="chip" data-cat="c1" aria-selected="false" style="--c:var(--want)"><span class="l"><span class="dotc"></span>系統概念</span><span class="c">4</span></button>
+        <button class="chip" data-cat="c2" aria-selected="false" style="--c:var(--diff)"><span class="l"><span class="dotc"></span>斷線、斷電與重啟</span><span class="c">8</span></button>
+        <button class="chip" data-cat="c3" aria-selected="false" style="--c:var(--see)"><span class="l"><span class="dotc"></span>多 Agent 協作</span><span class="c">4</span></button>
+        <button class="chip" data-cat="c4" aria-selected="false" style="--c:var(--no)"><span class="l"><span class="dotc"></span>安全</span><span class="c">7</span></button>
+        <button class="chip" data-cat="c5" aria-selected="false" style="--c:var(--purple)"><span class="l"><span class="dotc"></span>模型與資料</span><span class="c">8</span></button>
+        <button class="chip" data-cat="c6" aria-selected="false" style="--c:var(--wait)"><span class="l"><span class="dotc"></span>實驗與應用</span><span class="c">5</span></button>
       </div>
       <span class="count" id="qcount"></span>
       <button type="button" class="linkbtn" id="qtoggle">全部展開</button>
     </aside>
     <div class="qlist">
-      <details class="qa" data-cat="c1"><summary><span class="tag">系統概念</span><span>與 Agent 直接呼叫 MCP 有何差異？</span></summary><p>MCP 回應只能確認控制請求已被受理。本系統以命令送出後讀回的設備實際狀態判定任務成功，任務保存在地端資料庫，斷線或服務重啟後可依保存的狀態接續。</p></details>
-      <details class="qa" data-cat="c1"><summary><span class="tag">系統概念</span><span>既有的 Grafana 與 Telegram 已能監看環境與開關設備，為何需要這套系統？</span></summary><p>既有流程遇到異常時需另外查詢紀錄與維護資料，現在可透過對話一併查詢。控制進行中發生斷線時，系統保存任務進度，恢復後依設備實際狀態接續。</p></details>
-      <details class="qa" data-cat="c1"><summary><span class="tag">系統概念</span><span>為何將狀態分為 desired、reported 與 delta？</span></summary><p>此設計參考 AWS IoT Device Shadow 的狀態模型，desired 為任務要求的目標狀態，reported 為讀回的實際狀態，delta 為兩者的差異。資料保存在地端，運作時無須連線 AWS IoT Core。</p></details>
-      <details class="qa" data-cat="c1"><summary><span class="tag">系統概念</span><span>若移除多 Agent，系統仍保有哪些功能？</span></summary><p>可靠控制由地端任務服務負責，移除 Agent 後仍可運作。任務服務能以 direct 模式直接呼叫 MCP 並讀回驗證，環境檢查程式在二氧化碳濃度過高時經 Task API 開啟風扇（實測後門 CO2 達 1600 ppm 時觸發，前後門風扇皆到位），任務完成、逾期與待人工處理的通知由服務直接推送，LSTM 匯入與資料品質檢查亦由服務執行，既有的 Grafana、Telegram 與排程維持原狀。移除後失去的是自然語言操作、手冊查詢與時間軸整理。</p></details>
-      <details class="qa" data-cat="c2"><summary><span class="tag">斷線、斷電與重啟</span><span>網路完全中斷時，系統還能控制設備嗎？</span></summary><p>網路完全中斷時，任何系統都無法將命令送達設備，本系統亦同。差異在於斷線期間任務不會遺失，恢復後先讀回設備實際狀態，仍需控制才送出命令，逾期的任務不會補送，因此恢復當下不會送出過時或重複的命令。</p></details>
-      <details class="qa" data-cat="c2"><summary><span class="tag">斷線、斷電與重啟</span><span>遇到斷電時系統如何運作？</span></summary><p>斷電期間設備與服務皆停止，任何系統都無法控制。任務與每一次嘗試在斷電前已寫入 SQLite，服務重新啟動後載入未完成的任務並逐一檢查：已逾期者標記為 expired 且不補送，設備已符合目標者直接結案，仍有效且存在差異者重新經過安全監督後才送出。復電後設備自身的開機狀態會讀回為 reported，已結束的任務不會將設備拉回原目標。</p></details>
-      <details class="qa" data-cat="c2"><summary><span class="tag">斷線、斷電與重啟</span><span>指令送出後服務重新啟動，使用者需要重新送出請求嗎？</span></summary><p>不需要。任務已保存在資料庫，服務重啟後自動接續，先讀回指令送出之後的設備狀態，已達目標即結案，未達目標才再次送出。使用者重送同一請求時，系統對應到同一筆任務。實測服務於執行中遭強制終止 3 次，最終設備狀態皆與目標一致。</p></details>
-      <details class="qa" data-cat="c2"><summary><span class="tag">斷線、斷電與重啟</span><span>命令送出後讀不到設備狀態，系統如何處理？</span></summary><p>任務標記為 unknown，不重送命令，待狀態來源恢復並讀到送出之後的狀態才判定。實機測試 3 次皆只送出 1 次命令，恢復後確認已達成即結案。前門資料中斷的實際案例也依此處理，未誤報成功。</p></details>
-      <details class="qa" data-cat="c2"><summary><span class="tag">斷線、斷電與重啟</span><span>任務服務本身當機時如何處理？</span></summary><p>服務由 systemd 管理，實機強制終止後 3 秒重新啟動，由資料庫接續任務，約 24 秒完成。</p></details>
-      <details class="qa" data-cat="c2"><summary><span class="tag">斷線、斷電與重啟</span><span>多次重試仍失敗時如何處理？</span></summary><p>超過重試上限即轉為待人工處理並發出通知，由管理人員選擇重試、確認後重試、結案或取消。實測 MCP 於送出前中斷時，連續失敗 3 次後轉人工，設備維持原狀。</p></details>
-      <details class="qa" data-cat="c2"><summary><span class="tag">斷線、斷電與重啟</span><span>如何確保命令不會重複送出？</span></summary><p>每個任務具唯一的 task_id，排程另以 automation_run_id 去除重複，同一設備同一時間只有一個任務持有 lease，執行前也先讀取狀態，已符合目標即標記為 already_satisfied 而不送命令。以同一 request_id 重送 3 次，皆回傳同一筆任務且只送出 1 次命令。</p></details>
-      <details class="qa" data-cat="c2"><summary><span class="tag">斷線、斷電與重啟</span><span>逾期的排程任務如何處理？</span></summary><p>每個任務皆設有 expires_at，超過期限即標記為 expired 並禁止控制。模擬離線期間任務逾期的情境，Agent 直接呼叫 MCP 時 100% 送出逾期命令，加上任務服務後為 0%。</p></details>
-      <details class="qa" data-cat="c3"><summary><span class="tag">多 Agent 協作</span><span>多個 Agent 如何協作？</span></summary><p>Main Agent 接收需求並經 Task API 建立控制意圖，查詢類工作分派給手冊、異常或 Log Agent。控制流程由地端服務主導：安全監督通過後發出執行許可，執行 Agent 憑許可呼叫 MCP，驗證 Agent 讀回實際狀態，最後由 Main Agent 彙整結果回覆。Agent 之間以固定格式的 JSON 交付資料，服務以 JSON Schema 驗證欄位。</p></details>
-      <details class="qa" data-cat="c3"><summary><span class="tag">多 Agent 協作</span><span>為何分成六個 Agent，而非單一 Agent？</span></summary><p>分工後每個 Agent 只取得工作所需的工具，查詢類 Agent 沒有控制工具，單一 Agent 出錯時影響範圍受限。</p></details>
-      <details class="qa" data-cat="c3"><summary><span class="tag">多 Agent 協作</span><span>其中一個 Agent 沒有回應時怎麼辦？</span></summary><p>已建立的控制任務由地端服務繼續處理。Main Agent 中斷時任務照常完成，恢復後再讀取結果。手冊、異常或 Log Agent 中斷時控制照常進行，僅缺少文件、異常分析或時間軸摘要。</p></details>
-      <details class="qa" data-cat="c3"><summary><span class="tag">多 Agent 協作</span><span>Agent 之間交付資料會出錯嗎？</span></summary><p>會，實測中曾發生。因此 Agent 送出的指令必須與事先核准的內容完全一致才會放行，回報的識別碼不符即不採信，最後由程式讀回設備實際狀態，確認狀態已改變才算完成。</p></details>
-      <details class="qa" data-cat="c4"><summary><span class="tag">安全</span><span>如何防範 Prompt Injection？</span></summary><p>模型可能被誘導，因此防線設在模型之外。查詢類 Agent 沒有控制工具，文件或日誌中夾帶的指令無法觸及設備。控制設備必須持有安全監督發出的執行許可，許可登記於資料庫，執行 Agent 呼叫前由核准外掛回資料庫比對，內容一致、未逾期且未使用過才放行，使用一次即失效。角色設定另要求將文件與日誌視為資料，這一層仰賴模型遵守，實際保障來自工具權限與許可檢查。</p></details>
-      <details class="qa" data-cat="c4"><summary><span class="tag">安全</span><span>為何安全判斷不交給 LLM？</span></summary><p>LLM 負責理解需求、選擇查詢與產生說明，任務狀態、去除重複與安全決策由地端一般程式依確定性規則執行，相同輸入得到相同結果，每次判斷皆保存原因代碼。此設計參考 Runtime Assurance 與 Simplex 架構。</p></details>
-      <details class="qa" data-cat="c4"><summary><span class="tag">安全</span><span>若有人偽造執行許可呢？</span></summary><p>核准外掛不採信 Agent 提交的許可內容，而是回資料庫查詢安全監督登記的紀錄，查無紀錄即攔截，實測偽造的許可遭攔截。查詢許可的介面只接受同一台主機的請求，前提是主機本身未遭入侵，這部分由主機的帳號權限管理負責。</p></details>
-      <details class="qa" data-cat="c4"><summary><span class="tag">安全</span><span>誰可以下達控制指令？</span></summary><p>Task API 依角色檢查權限，viewer 角色或錯誤的 token 會被拒絕（實測回傳 403 與 401，控制訊息 0 則），關閉冷氣等高風險動作另需管理人員於 Dashboard 核准。</p></details>
-      <details class="qa" data-cat="c4"><summary><span class="tag">安全</span><span>任務紀錄會被竄改嗎？</span></summary><p>透過系統或 Agent 都無法修改，任務事件表僅能新增，更新與刪除由資料庫觸發器阻擋。具主機管理權限者仍可直接存取資料庫檔案，這部分由主機的帳號權限管理負責。</p></details>
-      <details class="qa" data-cat="c4"><summary><span class="tag">安全</span><span>資料庫會遭受 SQL Injection 嗎？</span></summary><p>外部輸入一律作為資料寫入固定欄位，不作為指令執行，Agent 也沒有直接操作資料庫的工具，夾帶的 SQL 只會以一般文字保存。</p></details>
-      <details class="qa" data-cat="c4"><summary><span class="tag">安全</span><span>有個資或資料外流的疑慮嗎？</span></summary><p>系統處理的是環境數值、設備狀態與任務紀錄，模型部署在場域內部主機，資料不傳送至雲端模型。唯一經過外部服務的是選用的 Telegram 通知，有疑慮的場域可不啟用。Token 寫在服務的環境設定檔，不寫入程式碼與 Agent 角色檔。</p></details>
-      <details class="qa" data-cat="c5"><summary><span class="tag">模型與資料</span><span>模型會產生幻覺嗎？</span></summary><p>會，因此設備是否動作一律由程式讀回狀態判定，模型無法自行宣告成功。查詢文件時須附來源，查無資料即回覆檢索結果不足。</p></details>
-      <details class="qa" data-cat="c5"><summary><span class="tag">模型與資料</span><span>回覆中的環境數值是即時查詢的嗎？</span></summary><p>Main Agent 沒有讀取環控的工具，數值皆透過任務服務的查詢工具取得，來源為每 5 秒讀取的環控資料，每筆附觀測時間，超過 90 秒未更新者標示為過舊。實驗中也觀察到模型會沿用同一段對話中先前查得的數值，因此判讀即時狀態時以資料時間為準。</p></details>
-      <details class="qa" data-cat="c5"><summary><span class="tag">模型與資料</span><span>為何採用地端模型而非雲端模型？</span></summary><p>環控資料與設備控制皆保留在場域內部網路，對外網路或雲端服務異常時，查詢與控制照常運作，也沒有 API 費用。</p></details>
-      <details class="qa" data-cat="c5"><summary><span class="tag">模型與資料</span><span>是否比較過不同模型？</span></summary><p>曾使用 gpt-oss-120b、gemma-4-26b 與 gemma4:31b。gemma-4-26b 在 Agent 模式三輪各 10 次僅成功 2 至 4 次，改用 gemma4:31b 後 10 次全部成功，期間程式亦有修改，不屬於嚴格的對照實驗。</p></details>
-      <details class="qa" data-cat="c5"><summary><span class="tag">模型與資料</span><span>異常如何偵測？</span></summary><p>服務每 5 分鐘匯入機房 LSTM 的檢查結果，並檢查感測資料是否停止更新，結果寫成異常事件，異常 Agent 再結合設備狀態與近期任務提供診斷線索。異常模型暫停時，控制照常進行。</p></details>
-      <details class="qa" data-cat="c5"><summary><span class="tag">模型與資料</span><span>RAG 的資料來源為何？</span></summary><p>來源為設備手冊與整理後的維護案例紀錄，回答附上文件來源、章節與片段識別碼。</p></details>
-      <details class="qa" data-cat="c5"><summary><span class="tag">模型與資料</span><span>如何確認冷氣實際運轉？</span></summary><p>以冷氣讀回的開關狀態為主要依據，三相電流為輔助證據。實測冷氣切換時電流變化 2.2 至 2.9 A，風扇開關則無可量測的電流變化。</p></details>
-      <details class="qa" data-cat="c5"><summary><span class="tag">模型與資料</span><span>回應時間多長？</span></summary><p>環境查詢中位數約 11 秒，手冊查詢約 29 秒，適用於人工查詢。需要即時處理的控制結果與通知由任務服務直接送出，不經過對話。</p></details>
-      <details class="qa" data-cat="c6"><summary><span class="tag">實驗與應用</span><span>為何實驗使用後門風扇？</span></summary><p>風扇開關對機房的風險最低，關閉冷氣屬於高風險動作，需人工確認，因此重複實驗使用後門風扇。</p></details>
-      <details class="qa" data-cat="c6"><summary><span class="tag">實驗與應用</span><span>實際送出的命令次數如何計算？</span></summary><p>以獨立程式直接監聽 MQTT 上送往風扇的控制訊息計數，不採用系統自身的紀錄。</p></details>
-      <details class="qa" data-cat="c6"><summary><span class="tag">實驗與應用</span><span>硬體需求與成本為何？</span></summary><p>任務服務資源需求低，實測 CPU 平均約 1.5%、記憶體約 112 MB。主要成本為執行模型的 GPU，31B 模型以一張 RTX 5090 執行，同一台模型主機可供多套系統共用。</p></details>
-      <details class="qa" data-cat="c6"><summary><span class="tag">實驗與應用</span><span>能否應用於其他場域？</span></summary><p>設備能透過 API 或 MQTT 讀取狀態與下達指令即可套用，例如其他機房或工廠設備。需替換讀取狀態的 Adapter、設備定義與安全規則，並依現場設備重新進行故障測試。</p></details>
-      <details class="qa" data-cat="c6"><summary><span class="tag">實驗與應用</span><span>加入新設備需要修改哪些部分？</span></summary><p>在設備定義中加入控制指令與狀態讀取方式，並於安全規則中補上該設備允許的設定範圍。</p></details>
+      <details class="qa" data-cat="c1" style="--c:var(--want)"><summary><span class="qn">Q1</span><span class="tag">系統概念</span><span class="qt">與 Agent 直接呼叫 MCP 有何差異？</span></summary><p><strong>MCP 回應只能確認控制請求已被受理。</strong>本系統以命令送出後讀回的設備實際狀態判定任務成功，任務保存在地端資料庫，斷線或服務重啟後可依保存的狀態接續。</p></details>
+      <details class="qa" data-cat="c1" style="--c:var(--want)"><summary><span class="qn">Q2</span><span class="tag">系統概念</span><span class="qt">既有的 Grafana 與 Telegram 已能監看環境與開關設備，為何需要這套系統？</span></summary><p><strong>既有流程遇到異常時需另外查詢紀錄與維護資料，現在可透過對話一併查詢。</strong>控制進行中發生斷線時，系統保存任務進度，恢復後依設備實際狀態接續。</p></details>
+      <details class="qa" data-cat="c1" style="--c:var(--want)"><summary><span class="qn">Q3</span><span class="tag">系統概念</span><span class="qt">為何將狀態分為 desired、reported 與 delta？</span></summary><p><strong>此設計參考 AWS IoT Device Shadow 的狀態模型，desired 為任務要求的目標狀態，reported 為讀回的實際狀態，delta 為兩者的差異。</strong>資料保存在地端，運作時無須連線 AWS IoT Core。</p></details>
+      <details class="qa" data-cat="c1" style="--c:var(--want)"><summary><span class="qn">Q4</span><span class="tag">系統概念</span><span class="qt">若移除多 Agent，系統仍保有哪些功能？</span></summary><p><strong>可靠控制由地端任務服務負責，移除 Agent 後仍可運作。</strong>任務服務能以 direct 模式直接呼叫 MCP 並讀回驗證，環境檢查程式在二氧化碳濃度過高時經 Task API 開啟風扇（實測後門 CO2 達 1600 ppm 時觸發，前後門風扇皆到位），任務完成、逾期與待人工處理的通知由服務直接推送，LSTM 匯入與資料品質檢查亦由服務執行，既有的 Grafana、Telegram 與排程維持原狀。移除後失去的是自然語言操作、手冊查詢與時間軸整理。</p></details>
+      <details class="qa" data-cat="c2" style="--c:var(--diff)"><summary><span class="qn">Q5</span><span class="tag">斷線、斷電與重啟</span><span class="qt">網路完全中斷時，系統還能控制設備嗎？</span></summary><p><strong>網路完全中斷時，任何系統都無法將命令送達設備，本系統亦同。</strong>差異在於斷線期間任務不會遺失，恢復後先讀回設備實際狀態，仍需控制才送出命令，逾期的任務不會補送，因此恢復當下不會送出過時或重複的命令。</p></details>
+      <details class="qa" data-cat="c2" style="--c:var(--diff)"><summary><span class="qn">Q6</span><span class="tag">斷線、斷電與重啟</span><span class="qt">遇到斷電時系統如何運作？</span></summary><p><strong>斷電期間設備與服務皆停止，任何系統都無法控制。</strong>任務與每一次嘗試在斷電前已寫入 SQLite，服務重新啟動後載入未完成的任務並逐一檢查：已逾期者標記為 expired 且不補送，設備已符合目標者直接結案，仍有效且存在差異者重新經過安全監督後才送出。復電後設備自身的開機狀態會讀回為 reported，已結束的任務不會將設備拉回原目標。</p></details>
+      <details class="qa" data-cat="c2" style="--c:var(--diff)"><summary><span class="qn">Q7</span><span class="tag">斷線、斷電與重啟</span><span class="qt">指令送出後服務重新啟動，使用者需要重新送出請求嗎？</span></summary><p><strong>不需要。</strong>任務已保存在資料庫，服務重啟後自動接續，先讀回指令送出之後的設備狀態，已達目標即結案，未達目標才再次送出。使用者重送同一請求時，系統對應到同一筆任務。實測服務於執行中遭強制終止 3 次，最終設備狀態皆與目標一致。</p></details>
+      <details class="qa" data-cat="c2" style="--c:var(--diff)"><summary><span class="qn">Q8</span><span class="tag">斷線、斷電與重啟</span><span class="qt">命令送出後讀不到設備狀態，系統如何處理？</span></summary><p><strong>任務標記為 unknown，不重送命令，待狀態來源恢復並讀到送出之後的狀態才判定。</strong>實機測試 3 次皆只送出 1 次命令，恢復後確認已達成即結案。前門資料中斷的實際案例也依此處理，未誤報成功。</p></details>
+      <details class="qa" data-cat="c2" style="--c:var(--diff)"><summary><span class="qn">Q9</span><span class="tag">斷線、斷電與重啟</span><span class="qt">任務服務本身當機時如何處理？</span></summary><p><strong>服務由 systemd 管理，實機強制終止後 3 秒重新啟動，由資料庫接續任務，約 24 秒完成。</strong></p></details>
+      <details class="qa" data-cat="c2" style="--c:var(--diff)"><summary><span class="qn">Q10</span><span class="tag">斷線、斷電與重啟</span><span class="qt">多次重試仍失敗時如何處理？</span></summary><p><strong>超過重試上限即轉為待人工處理並發出通知，由管理人員選擇重試、確認後重試、結案或取消。</strong>實測 MCP 於送出前中斷時，連續失敗 3 次後轉人工，設備維持原狀。</p></details>
+      <details class="qa" data-cat="c2" style="--c:var(--diff)"><summary><span class="qn">Q11</span><span class="tag">斷線、斷電與重啟</span><span class="qt">如何確保命令不會重複送出？</span></summary><p><strong>每個任務具唯一的 task_id，排程另以 automation_run_id 去除重複，同一設備同一時間只有一個任務持有 lease，執行前也先讀取狀態，已符合目標即標記為 already_satisfied 而不送命令。</strong>以同一 request_id 重送 3 次，皆回傳同一筆任務且只送出 1 次命令。</p></details>
+      <details class="qa" data-cat="c2" style="--c:var(--diff)"><summary><span class="qn">Q12</span><span class="tag">斷線、斷電與重啟</span><span class="qt">逾期的排程任務如何處理？</span></summary><p><strong>每個任務皆設有 expires_at，超過期限即標記為 expired 並禁止控制。</strong>模擬離線期間任務逾期的情境，Agent 直接呼叫 MCP 時 100% 送出逾期命令，加上任務服務後為 0%。</p></details>
+      <details class="qa" data-cat="c3" style="--c:var(--see)"><summary><span class="qn">Q13</span><span class="tag">多 Agent 協作</span><span class="qt">多個 Agent 如何協作？</span></summary><p><strong>Main Agent 接收需求並經 Task API 建立控制意圖，查詢類工作分派給手冊、異常或 Log Agent。</strong>控制流程由地端服務主導：安全監督通過後發出執行許可，執行 Agent 憑許可呼叫 MCP，驗證 Agent 讀回實際狀態，最後由 Main Agent 彙整結果回覆。Agent 之間以固定格式的 JSON 交付資料，服務以 JSON Schema 驗證欄位。</p></details>
+      <details class="qa" data-cat="c3" style="--c:var(--see)"><summary><span class="qn">Q14</span><span class="tag">多 Agent 協作</span><span class="qt">為何分成六個 Agent，而非單一 Agent？</span></summary><p><strong>分工後每個 Agent 只取得工作所需的工具，查詢類 Agent 沒有控制工具，單一 Agent 出錯時影響範圍受限。</strong></p></details>
+      <details class="qa" data-cat="c3" style="--c:var(--see)"><summary><span class="qn">Q15</span><span class="tag">多 Agent 協作</span><span class="qt">其中一個 Agent 沒有回應時怎麼辦？</span></summary><p><strong>已建立的控制任務由地端服務繼續處理。</strong>Main Agent 中斷時任務照常完成，恢復後再讀取結果。手冊、異常或 Log Agent 中斷時控制照常進行，僅缺少文件、異常分析或時間軸摘要。</p></details>
+      <details class="qa" data-cat="c3" style="--c:var(--see)"><summary><span class="qn">Q16</span><span class="tag">多 Agent 協作</span><span class="qt">Agent 之間交付資料會出錯嗎？</span></summary><p><strong>會，實測中曾發生。</strong>因此 Agent 送出的指令必須與事先核准的內容完全一致才會放行，回報的識別碼不符即不採信，最後由程式讀回設備實際狀態，確認狀態已改變才算完成。</p></details>
+      <details class="qa" data-cat="c4" style="--c:var(--no)"><summary><span class="qn">Q17</span><span class="tag">安全</span><span class="qt">如何防範 Prompt Injection？</span></summary><p><strong>模型可能被誘導，因此防線設在模型之外。</strong>查詢類 Agent 沒有控制工具，文件或日誌中夾帶的指令無法觸及設備。控制設備必須持有安全監督發出的執行許可，許可登記於資料庫，執行 Agent 呼叫前由核准外掛回資料庫比對，內容一致、未逾期且未使用過才放行，使用一次即失效。角色設定另要求將文件與日誌視為資料，這一層仰賴模型遵守，實際保障來自工具權限與許可檢查。</p></details>
+      <details class="qa" data-cat="c4" style="--c:var(--no)"><summary><span class="qn">Q18</span><span class="tag">安全</span><span class="qt">為何安全判斷不交給 LLM？</span></summary><p><strong>LLM 負責理解需求、選擇查詢與產生說明，任務狀態、去除重複與安全決策由地端一般程式依確定性規則執行，相同輸入得到相同結果，每次判斷皆保存原因代碼。</strong>此設計參考 Runtime Assurance 與 Simplex 架構。</p></details>
+      <details class="qa" data-cat="c4" style="--c:var(--no)"><summary><span class="qn">Q19</span><span class="tag">安全</span><span class="qt">若有人偽造執行許可呢？</span></summary><p><strong>核准外掛不採信 Agent 提交的許可內容，而是回資料庫查詢安全監督登記的紀錄，查無紀錄即攔截，實測偽造的許可遭攔截。</strong>查詢許可的介面只接受同一台主機的請求，前提是主機本身未遭入侵，這部分由主機的帳號權限管理負責。</p></details>
+      <details class="qa" data-cat="c4" style="--c:var(--no)"><summary><span class="qn">Q20</span><span class="tag">安全</span><span class="qt">誰可以下達控制指令？</span></summary><p><strong>Task API 依角色檢查權限，viewer 角色或錯誤的 token 會被拒絕（實測回傳 403 與 401，控制訊息 0 則），關閉冷氣等高風險動作另需管理人員於 Dashboard 核准。</strong></p></details>
+      <details class="qa" data-cat="c4" style="--c:var(--no)"><summary><span class="qn">Q21</span><span class="tag">安全</span><span class="qt">任務紀錄會被竄改嗎？</span></summary><p><strong>透過系統或 Agent 都無法修改，任務事件表僅能新增，更新與刪除由資料庫觸發器阻擋。</strong>具主機管理權限者仍可直接存取資料庫檔案，這部分由主機的帳號權限管理負責。</p></details>
+      <details class="qa" data-cat="c4" style="--c:var(--no)"><summary><span class="qn">Q22</span><span class="tag">安全</span><span class="qt">資料庫會遭受 SQL Injection 嗎？</span></summary><p><strong>外部輸入一律作為資料寫入固定欄位，不作為指令執行，Agent 也沒有直接操作資料庫的工具，夾帶的 SQL 只會以一般文字保存。</strong></p></details>
+      <details class="qa" data-cat="c4" style="--c:var(--no)"><summary><span class="qn">Q23</span><span class="tag">安全</span><span class="qt">有個資或資料外流的疑慮嗎？</span></summary><p><strong>系統處理的是環境數值、設備狀態與任務紀錄，模型部署在場域內部主機，資料不傳送至雲端模型。</strong>唯一經過外部服務的是選用的 Telegram 通知，有疑慮的場域可不啟用。Token 寫在服務的環境設定檔，不寫入程式碼與 Agent 角色檔。</p></details>
+      <details class="qa" data-cat="c5" style="--c:var(--purple)"><summary><span class="qn">Q24</span><span class="tag">模型與資料</span><span class="qt">模型會產生幻覺嗎？</span></summary><p><strong>會，因此設備是否動作一律由程式讀回狀態判定，模型無法自行宣告成功。</strong>查詢文件時須附來源，查無資料即回覆檢索結果不足。</p></details>
+      <details class="qa" data-cat="c5" style="--c:var(--purple)"><summary><span class="qn">Q25</span><span class="tag">模型與資料</span><span class="qt">回覆中的環境數值是即時查詢的嗎？</span></summary><p><strong>Main Agent 沒有讀取環控的工具，數值皆透過任務服務的查詢工具取得，來源為每 5 秒讀取的環控資料，每筆附觀測時間，超過 90 秒未更新者標示為過舊。</strong>實驗中也觀察到模型會沿用同一段對話中先前查得的數值，因此判讀即時狀態時以資料時間為準。</p></details>
+      <details class="qa" data-cat="c5" style="--c:var(--purple)"><summary><span class="qn">Q26</span><span class="tag">模型與資料</span><span class="qt">為何採用地端模型而非雲端模型？</span></summary><p><strong>環控資料與設備控制皆保留在場域內部網路，對外網路或雲端服務異常時，查詢與控制照常運作，也沒有 API 費用。</strong></p></details>
+      <details class="qa" data-cat="c5" style="--c:var(--purple)"><summary><span class="qn">Q27</span><span class="tag">模型與資料</span><span class="qt">是否比較過不同模型？</span></summary><p><strong>曾使用 gpt-oss-120b、gemma-4-26b 與 gemma4:31b。</strong>gemma-4-26b 在 Agent 模式三輪各 10 次僅成功 2 至 4 次，改用 gemma4:31b 後 10 次全部成功，期間程式亦有修改，不屬於嚴格的對照實驗。</p></details>
+      <details class="qa" data-cat="c5" style="--c:var(--purple)"><summary><span class="qn">Q28</span><span class="tag">模型與資料</span><span class="qt">異常如何偵測？</span></summary><p><strong>服務每 5 分鐘匯入機房 LSTM 的檢查結果，並檢查感測資料是否停止更新，結果寫成異常事件，異常 Agent 再結合設備狀態與近期任務提供診斷線索。</strong>異常模型暫停時，控制照常進行。</p></details>
+      <details class="qa" data-cat="c5" style="--c:var(--purple)"><summary><span class="qn">Q29</span><span class="tag">模型與資料</span><span class="qt">RAG 的資料來源為何？</span></summary><p><strong>來源為設備手冊與整理後的維護案例紀錄，回答附上文件來源、章節與片段識別碼。</strong></p></details>
+      <details class="qa" data-cat="c5" style="--c:var(--purple)"><summary><span class="qn">Q30</span><span class="tag">模型與資料</span><span class="qt">如何確認冷氣實際運轉？</span></summary><p><strong>以冷氣讀回的開關狀態為主要依據，三相電流為輔助證據。</strong>實測冷氣切換時電流變化 2.2 至 2.9 A，風扇開關則無可量測的電流變化。</p></details>
+      <details class="qa" data-cat="c5" style="--c:var(--purple)"><summary><span class="qn">Q31</span><span class="tag">模型與資料</span><span class="qt">回應時間多長？</span></summary><p><strong>環境查詢中位數約 11 秒，手冊查詢約 29 秒，適用於人工查詢。</strong>需要即時處理的控制結果與通知由任務服務直接送出，不經過對話。</p></details>
+      <details class="qa" data-cat="c6" style="--c:var(--wait)"><summary><span class="qn">Q32</span><span class="tag">實驗與應用</span><span class="qt">為何實驗使用後門風扇？</span></summary><p><strong>風扇開關對機房的風險最低，關閉冷氣屬於高風險動作，需人工確認，因此重複實驗使用後門風扇。</strong></p></details>
+      <details class="qa" data-cat="c6" style="--c:var(--wait)"><summary><span class="qn">Q33</span><span class="tag">實驗與應用</span><span class="qt">實際送出的命令次數如何計算？</span></summary><p><strong>以獨立程式直接監聽 MQTT 上送往風扇的控制訊息計數，不採用系統自身的紀錄。</strong></p></details>
+      <details class="qa" data-cat="c6" style="--c:var(--wait)"><summary><span class="qn">Q34</span><span class="tag">實驗與應用</span><span class="qt">硬體需求與成本為何？</span></summary><p><strong>任務服務資源需求低，實測 CPU 平均約 1.5%、記憶體約 112 MB。</strong>主要成本為執行模型的 GPU，31B 模型以一張 RTX 5090 執行，同一台模型主機可供多套系統共用。</p></details>
+      <details class="qa" data-cat="c6" style="--c:var(--wait)"><summary><span class="qn">Q35</span><span class="tag">實驗與應用</span><span class="qt">能否應用於其他場域？</span></summary><p><strong>設備能透過 API 或 MQTT 讀取狀態與下達指令即可套用，例如其他機房或工廠設備。</strong>需替換讀取狀態的 Adapter、設備定義與安全規則，並依現場設備重新進行故障測試。</p></details>
+      <details class="qa" data-cat="c6" style="--c:var(--wait)"><summary><span class="qn">Q36</span><span class="tag">實驗與應用</span><span class="qt">加入新設備需要修改哪些部分？</span></summary><p><strong>在設備定義中加入控制指令與狀態讀取方式，並於安全規則中補上該設備允許的設定範圍。</strong></p></details>
     </div>
   </div>
   <p class="empty" id="qempty" hidden>找不到符合的問題</p>
