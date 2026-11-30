@@ -89,6 +89,7 @@ figcaption{font-size:14px;color:var(--muted)}
 .qa h3::before{content:"問";display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--diff);color:var(--card);font-size:16px;margin-right:10px;vertical-align:2px}
 .qa p{margin:0}
 .qa .src{font-size:13px;color:var(--muted)}
+.qcat{font-family:var(--display);font-weight:400;font-size:22px;margin:8px 0 -24px;color:var(--muted)}
 /* 名詞 */
 .terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
 .terms div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
@@ -341,6 +342,7 @@ figcaption{font-size:14px;color:var(--muted)}
   </section>
 
   <h2 class="part" id="qa">被問到怎麼答</h2>
+  <h3 class="qcat">系統在做什麼</h3>
   <div class="qa">
     <article>
       <h3>這跟直接讓 Agent 呼叫 MCP 差在哪？</h3>
@@ -348,9 +350,9 @@ figcaption{font-size:14px;color:var(--muted)}
       <p class="src">規劃書 2.2、9.6、10.1</p>
     </article>
     <article>
-      <h3>整個網路斷掉還能控制嗎？</h3>
-      <p>網路完全斷掉時，任何系統都碰不到設備，我們也一樣。差別在任務不會遺失，恢復後先讀實際狀態，還需要才送命令，過期的任務不會補送，所以不會出現過期或重複的命令。</p>
-      <p class="src">規劃書 9.6、11.3</p>
+      <h3>原本用 Grafana 和 Telegram 就能看環境、開關設備，為什麼還需要這套系統？</h3>
+      <p>原本遇到異常要另外查紀錄和維護資料，現在用對話就能一起查，控制做到一半斷線時，系統也會保存進度再接著做。</p>
+      <p class="src">規劃書 1、2.2</p>
     </article>
     <article>
       <h3>為什麼要分 desired、reported、delta？</h3>
@@ -358,39 +360,146 @@ figcaption{font-size:14px;color:var(--muted)}
       <p class="src">規劃書 9.5</p>
     </article>
     <article>
-      <h3>怎麼保證命令不會送兩次？</h3>
-      <p>每個任務有唯一的 task_id，排程另有 automation_run_id 去除重複，同一台設備同時只有一個任務拿得到 lease，執行前也先讀狀態，已經符合就標成 already_satisfied 不送命令。模擬的重複請求情境裡，命令都只送 1 次。</p>
-      <p class="src">規劃書 9.4</p>
+      <h3>如果把這些 Agent 拿掉，系統還剩什麼功能？</h3>
+      <p>可靠控制的部分全在地端任務服務裡，Agent 拿掉後照常運作：任務服務可以用 direct 模式直接呼叫 MCP 並讀回驗證，環境檢查程式偵測到二氧化碳過高時經 Task API 開風扇（實測 1600 ppm 觸發後前後門風扇到位），任務完成、過期與待人工處理的通知由服務直接推送，LSTM 匯入與資料品質檢查也由服務執行，原有的 Grafana、Telegram 與排程維持原狀。少掉的是用自然語言下指令、查手冊和整理時間軸。</p>
+      <p class="src">規劃書 6.2、19.1、19.2</p>
+    </article>
+  </div>
+  <h3 class="qcat">斷線、斷電與重啟</h3>
+  <div class="qa">
+    <article>
+      <h3>整個網路斷掉還能控制嗎？</h3>
+      <p>網路完全斷掉時，任何系統都碰不到設備，我們也一樣。差別在任務不會遺失，恢復後先讀實際狀態，還需要才送命令，過期的任務不會補送，所以不會出現過期或重複的命令。</p>
+      <p class="src">規劃書 9.6、11.3</p>
+    </article>
+    <article>
+      <h3>遇到斷電會怎麼運作？</h3>
+      <p>斷電期間設備和服務都停，任何系統都無法控制。任務和每次嘗試在斷電前就已寫進 SQLite，服務重新啟動後載入未完成的任務，逐一檢查期限與設備實際狀態：已過期的標成 expired、不補送，設備已經是目標狀態的直接結案，仍有效且還有差異的才重新經過安全監督再送。復電後設備自己的開機狀態會被讀回成 reported，已結束的任務不會把設備拉回舊目標。</p>
+      <p class="src">規劃書 9.6、11.3、18</p>
+    </article>
+    <article>
+      <h3>指令送出後服務重啟了，需要再發一次請求嗎？</h3>
+      <p>不需要。任務已經存在資料庫，服務重啟後會自動接續，先讀回指令送出之後的設備狀態，達到目標就結案，還沒達到才再送。就算使用者真的重送同一個請求，也只會對到同一筆任務。實測服務在執行中被強制終止 3 次，最後都與目標一致。</p>
+      <p class="src">規劃書 9.4、19.3</p>
     </article>
     <article>
       <h3>命令送出後讀不到狀態，系統會怎麼做？</h3>
-      <p>任務標成 unknown，不重送命令，等狀態來源恢復後再驗證。實機測試中，恢復後讀到目標已達成就直接結案，命令只送 1 次。</p>
-      <p class="src">規劃書 10.4、11.1</p>
+      <p>任務標成 unknown，不重送命令，等狀態來源恢復、讀到送出之後的狀態才判定。實機測試 3 次都只送了 1 次命令，恢復後讀到目標已達成就結案，前門資料中斷時也是這樣處理，沒有誤報成功。</p>
+      <p class="src">規劃書 10.4、19.3</p>
     </article>
     <article>
       <h3>服務本身當掉怎麼辦？</h3>
-      <p>任務和每次嘗試都已寫進 SQLite，服務重啟後從資料庫接續。實機強制終止服務時，systemd 3 秒後重啟，任務自動恢復，約 24 秒完成。</p>
+      <p>服務由 systemd 管理，實機強制終止時 3 秒後重啟，從資料庫接續任務，約 24 秒完成。</p>
       <p class="src">規劃書 9.1、11.1</p>
     </article>
     <article>
-      <h3>安全判斷為什麼不交給 LLM？</h3>
-      <p>LLM 負責理解需求、選擇查詢與產生說明，任務狀態、去除重複和安全決策由地端一般程式依確定性規則執行，同樣的輸入一定得到同樣的結果。這個設計參考 Runtime Assurance 與 Simplex 架構，由可信任的監督元件限制複雜元件的輸出。</p>
-      <p class="src">規劃書 8.5、16</p>
+      <h3>重試好幾次還是失敗怎麼辦？</h3>
+      <p>超過重試上限就轉成待人工處理並發出通知，由人決定重試、確認後重試、結案或取消。實測 MCP 在送出前中斷時，連續失敗 3 次後轉人工，設備維持原狀。</p>
+      <p class="src">規劃書 9.2、19.3</p>
     </article>
     <article>
-      <h3>Agent 判斷錯了或被誘導亂下指令呢？</h3>
-      <p>控制工具只配給執行 Agent，而且它必須拿著安全監督發的執行許可才能呼叫 MCP，OpenClaw 核准外掛會在呼叫前比對許可內容，不相符就擋下。實測偽造的許可被擋下。</p>
-      <p class="src">規劃書 8.2、8.4、16.3</p>
-    </article>
-    <article>
-      <h3>為什麼要六個 Agent，一個不行嗎？</h3>
-      <p>拆開後每個 Agent 只拿得到自己工作需要的工具，單一 Agent 出錯的影響範圍有限。某個 Agent 失效時，例如 Main Agent 停了，已建立的任務仍由地端服務繼續。</p>
-      <p class="src">規劃書 8.2、8.6</p>
+      <h3>怎麼保證命令不會送兩次？</h3>
+      <p>每個任務有唯一的 task_id，排程另有 automation_run_id 去除重複，同一台設備同時只有一個任務拿得到 lease，執行前也先讀狀態，已經符合就標成 already_satisfied 不送命令。同一個 request_id 重送 3 次，都回傳同一筆任務、只送 1 次命令。</p>
+      <p class="src">規劃書 9.4、19.3</p>
     </article>
     <article>
       <h3>過期的排程會怎樣？</h3>
       <p>每個任務都有 expires_at，超過就標成 expired，禁止控制。模擬離線期間任務過期的情境，直接呼叫 MCP 100% 會送出過期命令，加上任務服務後是 0%。</p>
       <p class="src">規劃書 9.2、11.3</p>
+    </article>
+  </div>
+  <h3 class="qcat">多 Agent 協作</h3>
+  <div class="qa">
+    <article>
+      <h3>多個 Agent 是怎麼協作的？</h3>
+      <p>Main Agent 接收需求，經 Task API 建立控制意圖，查詢類工作再分派給手冊、異常或 Log Agent。控制這條路由地端服務主導：安全監督通過後發出執行許可，執行 Agent 憑許可呼叫 MCP，驗證 Agent 讀回狀態確認，最後 Main Agent 彙整結果回覆。Agent 之間用固定格式的 JSON 交接，服務以 JSON Schema 驗證欄位。</p>
+      <p class="src">規劃書 8.3、8.4</p>
+    </article>
+    <article>
+      <h3>為什麼要六個 Agent，一個不行嗎？</h3>
+      <p>拆開後每個 Agent 只拿得到自己工作需要的工具，查資料的 Agent 拿不到控制工具，單一 Agent 出錯的影響範圍有限。</p>
+      <p class="src">規劃書 8.2</p>
+    </article>
+    <article>
+      <h3>其中一個 Agent 沒回應怎麼辦？</h3>
+      <p>已建立的控制任務由地端服務繼續處理。Main Agent 停了，任務照樣完成，恢復後再讀結果；手冊、異常或 Log Agent 停了，控制照常進行，只是缺少文件、異常分析或時間軸摘要。</p>
+      <p class="src">規劃書 8.6</p>
+    </article>
+    <article>
+      <h3>Agent 之間交接資料會不會出錯？</h3>
+      <p>會，實測就遇過。所以 Agent 送出的指令要跟事先核准的內容完全一致才會放行，回報的編號對不上就不採信，最後由程式讀回設備的實際狀態，確認真的變了才算完成。</p>
+      <p class="src">規劃書 8.4、8.5</p>
+    </article>
+  </div>
+  <h3 class="qcat">安全</h3>
+  <div class="qa">
+    <article>
+      <h3>Prompt Injection 怎麼防範？</h3>
+      <p>模型確實可能被誘導，所以防線放在模型之外。查詢類 Agent 本來就沒有控制工具，文件和日誌裡夾帶的指令拿不到設備。要控制設備必須有安全監督發出的許可，許可登記在資料庫，執行 Agent 呼叫前由核准外掛回資料庫比對，內容一致、沒過期、沒用過才放行，用過一次就作廢。角色設定也要求把文件和日誌當資料處理，但這一層靠模型遵守，保障來自前面的工具權限與許可檢查。</p>
+      <p class="src">規劃書 8.2、16.3</p>
+    </article>
+    <article>
+      <h3>安全判斷為什麼不交給 LLM？</h3>
+      <p>LLM 負責理解需求、選擇查詢與產生說明，任務狀態、去除重複和安全決策由地端一般程式依確定性規則執行，同樣的輸入一定得到同樣的結果，每次判斷都留原因代碼。這個設計參考 Runtime Assurance 與 Simplex 架構。</p>
+      <p class="src">規劃書 8.5、16</p>
+    </article>
+    <article>
+      <h3>有人偽造執行許可呢？</h3>
+      <p>核准外掛不看 Agent 手上那份許可，而是回資料庫查有沒有安全監督登記的紀錄，查不到就擋下，實測偽造的許可被擋下。查許可的介面只接受同一台主機的請求，所以前提是主機本身沒有被入侵，這靠主機的帳號權限管理。</p>
+      <p class="src">規劃書 16.3</p>
+    </article>
+    <article>
+      <h3>誰可以下控制指令？</h3>
+      <p>Task API 依角色檢查權限，viewer 角色或錯誤的 token 會被拒絕（實測 403 與 401，控制訊息 0 則），關冷氣這類高風險動作還要有人在 Dashboard 核准。</p>
+      <p class="src">規劃書 16.3、19.3</p>
+    </article>
+    <article>
+      <h3>任務紀錄會不會被竄改？</h3>
+      <p>透過系統和 Agent 都改不了，任務事件表只能新增，更新和刪除會被資料庫觸發器擋下。有主機管理權限的人仍能直接動資料庫檔案，這部分靠主機的帳號權限管理。</p>
+      <p class="src">規劃書 19.1</p>
+    </article>
+    <article>
+      <h3>資料庫會不會被 SQL Injection？</h3>
+      <p>外部傳進來的內容一律只當資料填進固定格式的欄位，不拿去當指令執行，Agent 也沒有直接操作資料庫的工具，夾帶的 SQL 只會被存成一般文字。</p>
+      <p class="src">規劃書 8.2、8.4</p>
+    </article>
+    <article>
+      <h3>會不會有個資或資料外流問題？</h3>
+      <p>系統處理的是環境數值、設備狀態和任務紀錄，模型部署在場域內部的主機，資料不送到雲端模型。唯一經過外部服務的是選用的 Telegram 通知，有疑慮的場域可以不啟用。Token 寫在服務的環境設定檔，不寫進程式碼和 Agent 的角色檔。</p>
+      <p class="src">規劃書 16.3</p>
+    </article>
+  </div>
+  <h3 class="qcat">模型與資料</h3>
+  <div class="qa">
+    <article>
+      <h3>模型會不會有幻覺？</h3>
+      <p>會，所以設備有沒有動作一律由程式讀回狀態判定，模型不能自己宣告成功，查文件時要附來源，找不到就回覆檢索結果不足。</p>
+      <p class="src">規劃書 8.5、13</p>
+    </article>
+    <article>
+      <h3>回覆裡的環境數值是即時查來的嗎？</h3>
+      <p>Main Agent 本身沒有讀取環控的工具，數值都透過任務服務的查詢工具取得，來源是每 5 秒讀取的環控資料，每筆帶觀測時間，超過 90 秒沒更新的會標示過舊。實驗中也看到模型會沿用同一段對話裡查過的數值，所以看即時狀態時以資料時間為準。</p>
+      <p class="src">規劃書 9.5、10.4</p>
+    </article>
+    <article>
+      <h3>為什麼用地端模型，不用雲端模型？</h3>
+      <p>環控資料和設備控制都留在場域內部網路，對外網路或雲端服務異常時，查詢和控制照常運作，也沒有 API 費用。</p>
+      <p class="src">規劃書 3</p>
+    </article>
+    <article>
+      <h3>有沒有比較過不同模型？</h3>
+      <p>用過 gpt-oss-120b、gemma-4-26b 和 gemma4:31b，gemma-4-26b 在 Agent 模式三輪各 10 次只成功 2 到 4 次，換成 gemma4:31b 後 10 次全部成功，期間程式也有修改，不算嚴格的對照實驗。</p>
+      <p class="src">模型測試紀錄</p>
+    </article>
+    <article>
+      <h3>異常是怎麼偵測的？</h3>
+      <p>服務每 5 分鐘匯入一次機房 LSTM 的檢查結果，也檢查感測資料有沒有停止更新，結果寫成異常事件，異常 Agent 再搭配設備狀態和近期任務提供診斷線索。異常模型暫停時，控制照常進行。</p>
+      <p class="src">規劃書 12</p>
+    </article>
+    <article>
+      <h3>RAG 的資料從哪裡來？</h3>
+      <p>來源是設備手冊和整理過的維護案例紀錄，回答會附文件來源、章節與片段識別碼。</p>
+      <p class="src">規劃書 13</p>
     </article>
     <article>
       <h3>怎麼知道冷氣真的有在運轉？</h3>
@@ -398,9 +507,37 @@ figcaption{font-size:14px;color:var(--muted)}
       <p class="src">規劃書 10.1、19.2</p>
     </article>
     <article>
-      <h3>異常偵測做了什麼？</h3>
-      <p>服務每 5 分鐘匯入一次機房 LSTM 的檢查結果，產生機房溫度過高、LSTM 預測偏離、感測器資料中斷等事件，異常 Agent 再搭配設備狀態和近期任務提供診斷線索。異常模型暫停時，控制照常進行。</p>
-      <p class="src">規劃書 12</p>
+      <h3>回應要多久？</h3>
+      <p>環境查詢中位數約 11 秒、手冊查詢約 29 秒，用在人工查詢可以接受。需要即時處理的控制結果和通知由任務服務直接送出，不經過對話。</p>
+      <p class="src">實驗二紀錄</p>
+    </article>
+  </div>
+  <h3 class="qcat">實驗與應用</h3>
+  <div class="qa">
+    <article>
+      <h3>為什麼實驗用後門風扇？</h3>
+      <p>風扇開關對機房的風險最低，關冷氣屬於高風險動作要人工確認，所以重複實驗用後門風扇。</p>
+      <p class="src">規劃書 19</p>
+    </article>
+    <article>
+      <h3>命令實際送了幾次是怎麼算的？</h3>
+      <p>用一支獨立程式直接旁聽 MQTT 上送給風扇的控制訊息來計數，不靠系統自己的紀錄。</p>
+      <p class="src">規劃書 17、19</p>
+    </article>
+    <article>
+      <h3>硬體需求和成本高嗎？</h3>
+      <p>任務服務很輕，實測 CPU 平均約 1.5%、記憶體約 112 MB，主要成本是跑模型的 GPU，31B 模型用一張 RTX 5090 執行，同一台模型主機可以給多套系統共用。</p>
+      <p class="src">規劃書 19.2</p>
+    </article>
+    <article>
+      <h3>能不能應用到其他場域？</h3>
+      <p>只要設備能透過 API 或 MQTT 讀取狀態和下指令就能套用，例如其他機房或工廠設備。要換的是讀取狀態的 Adapter、設備定義和安全規則，導入時依現場設備重新做故障測試。</p>
+      <p class="src">規劃書 6、9.5、16</p>
+    </article>
+    <article>
+      <h3>要加入新設備需要改什麼？</h3>
+      <p>在設備定義加上控制指令和狀態讀取方式，並在安全規則補上這個設備允許的設定範圍。</p>
+      <p class="src">規劃書 9.5、16.1</p>
     </article>
   </div>
 
