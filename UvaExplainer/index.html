@@ -213,6 +213,56 @@ a.pill:hover{background:color-mix(in srgb,var(--c) 30%,var(--card))}
 .verdict.info{background:var(--soft);color:var(--muted)}
 .verdict pre{margin:6px 0 0;font-family:var(--mono);font-size:13px;font-weight:400;color:var(--ink);white-space:pre-wrap}
 
+/* 逐步執行 */
+.vz{display:grid;gap:12px}
+.vz-start{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
+.vz-start label{flex:1 1 280px;display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.vz-start textarea{border:1px solid var(--line);background:var(--code-bg);border-radius:12px;padding:8px 10px;font-family:var(--mono);font-size:14px;font-weight:400;color:var(--ink);resize:vertical;min-height:72px;white-space:pre;overflow:auto}
+.vz-go{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.vz-st{font-size:13px}
+.vz-main{display:grid;gap:12px}
+.vz-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.vz-bar input[type=range]{flex:1 1 140px;min-width:100px;accent-color:var(--diff)}
+.vz-pos{font-family:var(--mono);font-size:13px;color:var(--muted);margin-left:auto}
+.vz-note{border-radius:12px;background:var(--soft);padding:10px 14px;display:grid;gap:4px;font-size:15px;line-height:1.65;min-height:72px}
+.vz-note .k{font-size:13px;font-weight:700;margin-right:8px}
+.vz-note .k.p{color:var(--go)}
+.vz-note .k.n{color:var(--no)}
+.vz-note code{font-family:var(--mono);font-size:.9em;background:var(--card);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+.vz-note .ch{padding-left:2px}
+.vz-note .err{color:var(--no);font-family:var(--mono);font-size:14px}
+.vz-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:start}
+.vz-code{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--code-bg);max-height:62vh;overflow:auto;padding:6px 0}
+.vl{display:grid;grid-template-columns:32px 22px max-content;align-items:start;width:max-content;min-width:100%}
+.vl .ln{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right;padding:3px 2px 0 0;user-select:none}
+.vl .ar{font-weight:900;text-align:center;line-height:1.6;font-size:15px}
+.vl pre{margin:0;padding:1px 12px 1px 8px;font-family:var(--mono);font-size:14px;line-height:1.6;white-space:pre;tab-size:4;border-radius:4px}
+.vl.prev .ar::before{content:"→";color:var(--go)}
+.vl.next .ar::before{content:"→";color:var(--no)}
+.vl.prev pre{background:color-mix(in srgb,var(--go) 13%,transparent)}
+.vl.next pre{background:color-mix(in srgb,var(--wait) 24%,transparent)}
+.vz-side{display:grid;gap:10px;min-width:0}
+.vz-box{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;min-width:0}
+.vz-box h5{margin:0 0 6px;font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.vz-vars{display:grid;gap:2px;max-height:52vh;overflow:auto}
+.vr{display:grid;grid-template-columns:minmax(90px,max-content) minmax(0,1fr);gap:10px;align-items:start;padding:3px 6px;border-radius:8px;transition:background .3s}
+.vr.chg{background:color-mix(in srgb,var(--wait) 26%,transparent)}
+.vr .nm{font-family:var(--mono);font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.vr .nm small{font-weight:400;font-size:11px;color:var(--muted);margin-left:6px}
+.vv{font-family:var(--mono);font-size:14px;overflow-wrap:anywhere;min-width:0}
+.seq{display:flex;flex-wrap:wrap;padding:1px 0 0 1px}
+.seq .c{display:grid;border:1px solid var(--line);margin:-1px 0 0 -1px;min-width:30px;text-align:center;background:var(--code-bg)}
+.seq .c i{font-style:normal;font-size:10px;color:var(--muted);border-bottom:1px solid var(--line);padding:0 4px;background:var(--soft)}
+.seq .c > span{padding:1px 6px}
+.seq .c.more{color:var(--muted);font-size:12px;align-content:center}
+.mat{border-collapse:collapse;font-family:var(--mono);font-size:13px}
+.mat td,.mat th{border:1px solid var(--line);padding:1px 6px;text-align:center;vertical-align:top}
+.mat th{font-weight:400;font-size:11px;color:var(--muted);background:var(--soft)}
+.mat td{background:var(--code-bg)}
+.vz-io{margin:0;font-family:var(--mono);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto}
+.vz-io .used{color:var(--muted);opacity:.7}
+.vz-io mark{background:color-mix(in srgb,var(--wait) 40%,transparent);color:inherit;border-radius:3px}
+
 /* 互動元件 */
 .wid{background:var(--soft);border-radius:16px;padding:14px;display:grid;gap:12px;min-width:0}
 .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15px}
@@ -304,6 +354,8 @@ dialog.lb .close{position:fixed;top:12px;right:12px;border:0;border-radius:99px;
   .three{grid-template-columns:240px minmax(0,1fr)}
 }
 @media (max-width:1000px){
+  .vz-grid{grid-template-columns:1fr}
+  .vz-code{max-height:44vh}
   .cl{grid-template-columns:30px minmax(0,1fr)}
   .cl .ex{grid-column:2;border-left:0;border-top:1px dashed var(--line)}
   .run .cols{grid-template-columns:1fr}
@@ -486,14 +538,14 @@ dialog.lb .close{position:fixed;top:12px;right:12px;border:0;border-radius:99px;
   function pyWorker() {
     if (PY.w) return PY.w;
     PY.ready = false;
-    PY.w = new Worker('py-worker.js', { type: 'module' });
+    PY.w = new Worker('py-worker.js?v=20261207b', { type: 'module' });
     pyStatus('正在下載 Python 執行環境，第一次約需 10 到 30 秒');
     PY.w.onmessage = e => {
       const d = e.data;
       if (d.type === 'ready') { PY.ready = true; pyStatus('執行中'); }
       else if (d.type === 'fail') { pyStatus('Python 執行環境載入失敗，請確認網路連線後重新整理'); }
       else if (d.type === 'start' && PY.cur && PY.cur.id === d.id) {
-        PY.cur.timer = setTimeout(() => { const c = PY.cur; pyKill(); if (c) c.resolve({ out: '', err: '', timeout: true }); }, LIMIT);
+        PY.cur.timer = setTimeout(() => { const c = PY.cur; pyKill(); if (c) c.resolve({ out: '', err: '', timeout: true }); }, PY.cur.limit);
       } else if (d.type === 'result' && PY.cur && PY.cur.id === d.id) {
         clearTimeout(PY.cur.timer); const c = PY.cur; PY.cur = null; c.resolve(d);
       }
@@ -502,10 +554,10 @@ dialog.lb .close{position:fixed;top:12px;right:12px;border:0;border-radius:99px;
     return PY.w;
   }
   function pyKill() { if (PY.w) PY.w.terminate(); PY.w = null; PY.ready = false; if (PY.cur) clearTimeout(PY.cur.timer); PY.cur = null; }
-  function pyRun(code, stdin) {
+  function pyRun(code, stdin, trace) {
     if (PY.cur) return Promise.resolve({ out: '', err: '另一段程式還在執行中' });
     const w = pyWorker(), id = ++PY.seq;
-    return new Promise(resolve => { PY.cur = { id, resolve, timer: null }; w.postMessage({ id, code, stdin }); });
+    return new Promise(resolve => { PY.cur = { id, resolve, timer: null, limit: trace ? 2 * LIMIT : LIMIT }; w.postMessage({ id, code, stdin, trace: !!trace }); });
   }
   const normLines = s => { const a = String(s).replace(/\r\n/g, '\n').split('\n').map(l => l.replace(/\s+$/, '')); while (a.length && a[a.length - 1] === '') a.pop(); return a; };
 
@@ -676,8 +728,8 @@ dialog.lb .close{position:fixed;top:12px;right:12px;border:0;border-radius:99px;
     };
   }
   function markBtn(b, on) { b.className = 'btn' + (on ? ' ok' : ''); b.textContent = on ? '已複習' : '標記為已複習'; }
-  let curId = null, curStep = 'pdf';
-  const STEPS = [['pdf', '原題'], ['read', '讀懂題目'], ['idea', '解題思路'], ['code', '程式解說'], ['run', '動手執行'], ['qa', '易錯點'], ['vocab', '題目單字']];
+  let curId = null, curStep = 'pdf', VZ = null;
+  const STEPS = [['pdf', '原題'], ['read', '讀懂題目'], ['idea', '解題思路'], ['code', '程式解說'], ['viz', '逐步執行'], ['run', '動手執行'], ['qa', '易錯點'], ['vocab', '題目單字']];
   const stepIdx = s => STEPS.findIndex(x => x[0] === s);
   const sec = (k, title, tools, body) => '<section class="step" id="s-' + k + '" data-step="' + k + '" hidden><h3><span class="no">' + (stepIdx(k) + 1) + '</span>' + title +
     (tools ? '<span class="tools">' + tools + '</span>' : '') + '</h3>' + body + '<nav class="stepnav" aria-label="上一步與下一步"></nav></section>';
@@ -715,6 +767,16 @@ dialog.lb .close{position:fixed;top:12px;right:12px;border:0;border-radius:99px;
       '<p class="muted">點任一行會標示該行。開啟自我測驗後，先自己說出這一行在做什麼，再點一下看說明。</p><div class="code" id="codebox">' +
       p.code.map((c, i) => '<div class="cl"><span class="ln">' + (i + 1) + '</span><pre>' + (hl(c[0]) || ' ') + '</pre><div class="ex m"><span>' + esc(c[1]) + '</span></div></div>').join('') + '</div>' +
       ((p.syntax || []).length ? '<div class="acts"><span class="kicker">用到的語法</span>' + p.syntax.map(s => synById[s] ? '<a class="pill" style="--c:var(--c2)" href="#syn-' + s + '">' + esc(synById[s].name) + '</a>' : '').join('') + '</div>' : ''));
+    h += sec('viz', '逐步執行', '',
+      '<p class="muted">程式一次只執行一行。左邊綠色箭頭是剛執行的行，紅色箭頭是下一步要執行的行，右邊是每個變數目前的值、讀入的輸入與印出的輸出。可以按按鈕、拖曳滑桿或用鍵盤左右鍵前後移動。</p>' +
+      '<div class="vz"><div class="vz-start"><label>輸入（預設是官方範例，可以改小一點再執行）<textarea class="vz-inp" rows="3" spellcheck="false" aria-label="逐步執行的輸入"></textarea></label>' +
+      '<div class="vz-go"><button class="btn pri" type="button" data-v="go">開始逐步執行</button><span class="vz-st muted"></span></div></div>' +
+      '<div class="vz-main" hidden><div class="vz-bar"><button class="btn sm" type="button" data-v="first">第一步</button><button class="btn sm" type="button" data-v="prev">← 上一步</button>' +
+      '<input type="range" min="0" value="0" aria-label="步驟"><button class="btn sm pri" type="button" data-v="next">下一步 →</button><button class="btn sm" type="button" data-v="last">最後一步</button>' +
+      '<button class="btn sm" type="button" data-v="play">自動播放</button><span class="vz-pos"></span></div>' +
+      '<div class="vz-note" aria-live="polite"></div>' +
+      '<div class="vz-grid"><div class="vz-code"></div><div class="vz-side"><div class="vz-box"><h5>變數</h5><div class="vz-vars"></div></div>' +
+      '<div class="vz-box"><h5>輸入（已讀入的變淡，剛讀入的標黃）</h5><pre class="vz-io vz-in"></pre></div><div class="vz-box"><h5>輸出（剛印出的標黃）</h5><pre class="vz-io vz-out"></pre></div></div></div></div></div>');
     h += sec('run', '動手執行', '',
       '<p class="muted">程式在瀏覽器裡用 Python 執行，可以修改程式或輸入再按執行（Ctrl + Enter）。輸入維持官方範例時，會自動和範例輸出比對。</p>' +
       '<div class="run"><div><label>程式<span><button class="btn sm" type="button" data-r="reset">還原程式</button></span></label><textarea class="ed" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="程式碼"></textarea></div>' +
@@ -746,6 +808,7 @@ dialog.lb .close{position:fixed;top:12px;right:12px;border:0;border-radius:99px;
       navigator.clipboard.writeText(fullCode).then(() => { b.textContent = '已複製'; setTimeout(() => { b.textContent = '複製程式碼'; }, 1500); }, () => toast('無法複製'));
     };
     setupRun(p, fullCode);
+    setupViz(p, fullCode);
     setupTrace();
     $('#qaall').onclick = function () { const qs = $$('#s-qa details'); const open = !qs.every(d => d.open); qs.forEach(d => { d.open = open; }); this.textContent = open ? '全部收合' : '全部展開'; };
     $('#vquiz').onclick = () => { VF.range = p.id; VF.mode = 'quiz'; VF.state = 'all'; VF.q = ''; $('#vsearch').value = ''; };
@@ -811,6 +874,98 @@ dialog.lb .close{position:fixed;top:12px;right:12px;border:0;border-radius:99px;
         '第 ' + (i + 1) + ' 行和範例輸出不同<pre>預期：' + esc(exp[i] === undefined ? '（沒有這一行）' : '「' + exp[i] + '」') + '\n實際：' + esc(got[i] === undefined ? '（沒有這一行）' : '「' + got[i] + '」') + '</pre>';
     }
     runB.onclick = run;
+  }
+  /* 逐步執行：worker 回傳每一行執行前的變動，這裡累加成每一步的完整狀態再畫出來 */
+  const vzShort = e => e.a ? (e.t === 'dict' ? 'dict，' + e.n + ' 組' : e.t + '，長度 ' + e.n) : (e.v.length > 40 ? e.v.slice(0, 37) + '...' : e.v);
+  function vzVal(e) {
+    if (!e.a) return esc(e.v);
+    const more = e.n > e.a.length ? '<span class="c more"><span>共 ' + e.n + ' 個</span></span>' : '';
+    if (e.t === 'dict') {
+      if (!e.a.length) return '{}';
+      return '<table class="mat"><tbody>' + e.a.map(kv => '<tr><th>' + esc(kv[0].v) + '</th><td>' + vzVal(kv[1]) + '</td></tr>').join('') + '</tbody></table>' + (e.n > e.a.length ? '<span class="muted">共 ' + e.n + ' 組</span>' : '');
+    }
+    if (!e.a.length) return e.t === 'list' ? '[]' : e.t === 'tuple' ? '()' : 'set()';
+    if (e.t !== 'set' && e.a.every(x => x.a && x.t !== 'dict')) {
+      return '<table class="mat"><tbody>' + e.a.map((r, i) => '<tr><th>' + i + '</th>' + r.a.map(c => '<td>' + (c.a ? esc(vzShort(c)) : esc(c.v)) + '</td>').join('') +
+        (r.n > r.a.length ? '<td>…</td>' : '') + '</tr>').join('') + '</tbody></table>' + (e.n > e.a.length ? '<span class="muted">共 ' + e.n + ' 列</span>' : '');
+    }
+    return '<div class="seq">' + e.a.map((x, i) => '<span class="c">' + (e.t === 'set' ? '' : '<i>' + i + '</i>') + '<span>' + vzVal(x) + '</span></span>').join('') + more + '</div>';
+  }
+  function setupViz(p, fullCode) {
+    const box = $('#s-viz'), inp = $('.vz-inp', box), goB = $('[data-v=go]', box), st = $('.vz-st', box), main = $('.vz-main', box);
+    const range = $('input[type=range]', box), playB = $('[data-v=play]', box), cbox = $('.vz-code', box);
+    const lines = fullCode.replace(/\n$/, '').split('\n'), expl = p.code.map(c => c[1]);
+    const V = { steps: [], states: [], k: 0, out: '', inp: '', err: '', trunc: false, timer: null };
+    VZ = V;
+    inp.value = p.sample.inp + '\n';
+    cbox.innerHTML = lines.map((l, i) => '<div class="vl" data-l="' + (i + 1) + '"><span class="ln">' + (i + 1) + '</span><span class="ar"></span><pre>' + (hl(l) || ' ') + '</pre></div>').join('');
+    function stop() { if (V.timer) { clearInterval(V.timer); V.timer = null; playB.textContent = '自動播放'; } }
+    function show(k) {
+      const S = V.steps; k = Math.max(0, Math.min(S.length - 1, k)); V.k = k;
+      const s = S[k], ps = k ? S[k - 1] : null, prevL = ps ? ps.l : 0, nextL = s.l, last = k === S.length - 1;
+      range.value = k; $('.vz-pos', box).textContent = '第 ' + k + ' / ' + (S.length - 1) + ' 步';
+      $('[data-v=first]', box).disabled = $('[data-v=prev]', box).disabled = k === 0;
+      $('[data-v=next]', box).disabled = $('[data-v=last]', box).disabled = last;
+      $$('.vl', box).forEach(el => { const l = +el.dataset.l; el.classList.toggle('prev', l === prevL && l !== nextL); el.classList.toggle('next', l === nextL); });
+      const nx = $('.vl.next', box) || $('.vl.prev', box);
+      if (nx && (nx.offsetTop < cbox.scrollTop || nx.offsetTop + nx.offsetHeight > cbox.scrollTop + cbox.clientHeight)) cbox.scrollTop = nx.offsetTop - cbox.clientHeight / 3;
+      const state = V.states[k], before = k ? V.states[k - 1] : new Map(), chg = new Set((s.c || []).map(c => c[0]));
+      $('.vz-vars', box).innerHTML = state.size ? Array.from(state).map(([n, j]) => {
+        const e = JSON.parse(j);
+        return '<div class="vr' + (chg.has(n) ? ' chg' : '') + '"><span class="nm">' + esc(n) + '<small>' + esc(e.t) + '</small></span><div class="vv">' + vzVal(e) + '</div></div>';
+      }).join('') : '<p class="empty">還沒有變數</p>';
+      const i0 = ps ? ps.i : 0, o0 = ps ? ps.o : 0;
+      $('.vz-in', box).innerHTML = '<span class="used">' + esc(V.inp.slice(0, i0)) + '</span><mark>' + esc(V.inp.slice(i0, s.i)) + '</mark>' + esc(V.inp.slice(s.i));
+      $('.vz-out', box).innerHTML = s.o ? esc(V.out.slice(0, o0)) + '<mark>' + esc(V.out.slice(o0, s.o)) + '</mark>' : '<span class="muted">還沒有輸出</span>';
+      let note = '';
+      if (ps) {
+        const parts = [], rd = V.inp.slice(ps.i, s.i), pr = V.out.slice(ps.o, s.o);
+        if (rd) parts.push('讀入「' + esc(rd.replace(/\n$/, '')) + '」');
+        if (pr) parts.push('印出「' + esc(pr.replace(/\n$/, '')) + '」');
+        (s.c || []).forEach(([n, j]) => {
+          const e = JSON.parse(j), o = before.get(n);
+          parts.push(o === undefined ? '新增變數 <code>' + esc(n) + '</code> = ' + esc(vzShort(e)) : '<code>' + esc(n) + '</code>：' + esc(vzShort(JSON.parse(o))) + ' → ' + esc(vzShort(e)));
+        });
+        (s.d || []).forEach(n => parts.push('刪除變數 <code>' + esc(n) + '</code>'));
+        note += '<div><span class="k p">剛執行第 ' + prevL + ' 行</span><code>' + esc(lines[prevL - 1].trim()) + '</code></div><div class="ch">' + (parts.length ? parts.join('，') : '變數沒有改變') + '</div>';
+      }
+      if (nextL) note += '<div><span class="k n">下一步執行第 ' + nextL + ' 行</span>' + esc(expl[nextL - 1] || '') + '</div>';
+      else if (V.trunc) note += '<div><span class="k n">已達 2000 步上限</span>後面的步驟沒有記錄，把輸入改短後重新執行可以看到結尾</div>';
+      else note += '<div><span class="k n">程式執行結束</span>' + (V.err ? '<span class="err">' + esc(V.err) + '</span>' : '') + '</div>';
+      $('.vz-note', box).innerHTML = note;
+    }
+    V.move = d => { stop(); show(V.k + d); };
+    $('[data-v=first]', box).onclick = () => { stop(); show(0); };
+    $('[data-v=prev]', box).onclick = () => V.move(-1);
+    $('[data-v=next]', box).onclick = () => V.move(1);
+    $('[data-v=last]', box).onclick = () => { stop(); show(V.steps.length - 1); };
+    range.oninput = () => { stop(); show(+range.value); };
+    playB.onclick = () => {
+      if (V.timer) { stop(); return; }
+      if (V.k >= V.steps.length - 1) show(0);
+      playB.textContent = '暫停';
+      V.timer = setInterval(() => { if (!box.isConnected) { clearInterval(V.timer); return; } if (V.k < V.steps.length - 1) show(V.k + 1); else stop(); }, 700);
+    };
+    goB.onclick = async () => {
+      if (PY.cur) return;
+      stop(); goB.disabled = true;
+      PY.onStatus = t => { st.textContent = t; };
+      st.textContent = PY.ready ? '執行中' : '正在載入 Python 執行環境，第一次約需 10 到 30 秒';
+      const stdin = inp.value, r = await pyRun(fullCode, stdin, true);
+      if (!box.isConnected) return;
+      goB.disabled = false; PY.onStatus = null;
+      if (r.timeout) { st.textContent = '執行超過時間限制，請把輸入改短後再試'; return; }
+      if (r.stopped) { st.textContent = ''; return; }
+      let d;
+      try { d = JSON.parse(r.trace); } catch (e) { st.textContent = r.err || '無法取得執行過程'; return; }
+      const cur = new Map();
+      V.states = d.steps.map(s => { (s.c || []).forEach(([n, j]) => cur.set(n, j)); (s.d || []).forEach(n => cur.delete(n)); return new Map(cur); });
+      V.steps = d.steps; V.out = d.out; V.inp = stdin; V.err = d.err; V.trunc = d.trunc;
+      range.max = V.steps.length - 1;
+      goB.textContent = '用目前的輸入重新執行';
+      st.textContent = '共 ' + (V.steps.length - 1) + ' 步' + (d.trunc ? '，超過 2000 步只記錄前 2000 步' : '');
+      main.hidden = false; show(0);
+    };
   }
   function setupTrace() {
     const rows = $$('#trace tbody tr'), msg = $('#tmsg'), stepB = $('[data-t=step]'); let k = -1;
@@ -966,6 +1121,7 @@ dialog.lb .close{position:fixed;top:12px;right:12px;border:0;border-radius:99px;
       const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0, p = byId[curId];
       if (!d || !p) return;
       if (e.shiftKey) { if (P[p.idx + d]) go('p-' + P[p.idx + d].id); }
+      else if (curStep === 'viz' && VZ && VZ.steps.length) VZ.move(d);
       else { const ns = STEPS[stepIdx(curStep) + d]; if (ns) go('p-' + p.id + '/' + ns[0]); }
     } else if (!$('#v-vocab').hidden && VF.mode === 'quiz' && $('#qcard')) {
       if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); $('#qcard').click(); }
