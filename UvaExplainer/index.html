@@ -81,6 +81,8 @@ a.pill:hover{background:color-mix(in srgb,var(--c) 30%,var(--card))}
 .side{overflow-x:hidden}
 .side > *,.plist li{min-width:0}
 .count{font-size:13px;color:var(--muted)}
+.fbox > summary{display:none}
+.fin{display:grid;gap:12px}
 .empty{color:var(--muted);margin:0}
 .tick{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);font-size:12px;font-weight:900;color:transparent;flex:none}
 .tick.on{background:var(--go);border-color:var(--go);color:#fff}
@@ -176,7 +178,7 @@ a.pill:hover{background:color-mix(in srgb,var(--c) 30%,var(--card))}
 .cl{display:grid;grid-template-columns:36px minmax(0,1.05fr) minmax(0,1fr);border-bottom:1px solid var(--line);cursor:pointer}
 .cl:last-child{border-bottom:0}
 .cl .ln{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right;padding:9px 8px 0 0;user-select:none}
-.cl pre{margin:0;padding:8px 10px;font-family:var(--mono);font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+.cl pre{margin:0;padding:8px 10px 8px calc(10px + var(--n,0) * 1ch);font-family:var(--mono);font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
 .cl .ex{padding:8px 12px;font-size:14px;line-height:1.65;background:var(--card);border-left:1px solid var(--line);position:relative}
 .cl:hover pre,.cl.on pre{background:color-mix(in srgb,var(--wait) 16%,var(--code-bg))}
 .cl.on .ex{background:color-mix(in srgb,var(--wait) 10%,var(--card))}
@@ -236,7 +238,7 @@ a.pill:hover{background:color-mix(in srgb,var(--c) 30%,var(--card))}
 .vl{display:grid;grid-template-columns:32px 22px max-content;align-items:start;width:max-content;min-width:100%}
 .vl .ln{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right;padding:3px 2px 0 0;user-select:none}
 .vl .ar{font-weight:900;text-align:center;line-height:1.6;font-size:15px}
-.vl pre{margin:0;padding:1px 12px 1px 8px;font-family:var(--mono);font-size:14px;line-height:1.6;white-space:pre;tab-size:4;border-radius:4px}
+.vl pre{margin:0;padding:1px 12px 1px calc(8px + var(--n,0) * 1ch);font-family:var(--mono);font-size:14px;line-height:1.6;white-space:pre;tab-size:4;border-radius:4px}
 .vl.prev .ar::before{content:"→";color:var(--go)}
 .vl.next .ar::before{content:"→";color:var(--no)}
 .vl.prev pre{background:color-mix(in srgb,var(--go) 13%,transparent)}
@@ -392,6 +394,61 @@ dialog.lb .close{position:fixed;top:12px;right:12px;border:0;border-radius:99px;
   .pager a:last-child{text-align:left}
   .grid,.vgrid{grid-template-columns:1fr}
 }
+/* 手機與平板：減少巢狀內距、收合次要控制項、程式縮排減半並在換行時對齊程式開頭 */
+@media (max-width:860px){
+  .lay .hero{display:none}
+  .fbox{border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  .fbox > summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;font-weight:700;list-style:none}
+  .fbox > summary::-webkit-details-marker{display:none}
+  .fbox > summary::after{content:"展開";font-size:13px;color:var(--want)}
+  .fbox[open] > summary::after{content:"收合"}
+  .fbox > summary .count{margin-left:auto}
+  .fbox .fin{padding:0 14px 14px}
+  .vz-bar{order:9;position:sticky;bottom:0;z-index:5;background:var(--card);margin:0 -16px;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);box-shadow:0 -6px 14px rgba(0,0,0,.06);display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .vz-bar [data-wide]{display:none}
+  .vz-bar input[type=range]{grid-column:1 / 3;grid-row:1;width:100%}
+  .vz-bar .vz-pos{grid-column:3;grid-row:1;text-align:right;white-space:nowrap;font-size:12px}
+  .vz-bar .btn{font-size:14px;padding:7px 6px}
+  .vz-bar [data-v=prev]{grid-column:1;grid-row:2}
+  .vz-bar [data-v=play]{grid-column:2;grid-row:2}
+  .vz-bar [data-v=next]{grid-column:3;grid-row:2}
+  .vz-code{max-height:40vh}
+  .vl{grid-template-columns:28px 18px minmax(0,1fr);width:auto}
+  .vl pre{white-space:pre-wrap;overflow-wrap:anywhere;padding-left:calc(6px + var(--n,0) * .5ch)}
+  .cl pre{padding-left:calc(8px + var(--n,0) * .5ch)}
+}
+@media (max-width:520px){
+  body{line-height:1.75}
+  .art{gap:12px}
+  .art > section{padding:16px 14px;border-radius:16px;gap:14px}
+  .art h2{font-size:23px}
+  .art h3{font-size:19px;gap:8px}
+  .art h3 .no{width:26px;height:26px;font-size:13px}
+  .art h3 .tools,.art h4 .tools{margin-left:0;width:100%}
+  .gist{padding:12px 14px}
+  .gist p{font-size:17px}
+  .say{font-size:15px;padding:10px 12px;line-height:1.65}
+  .callout{padding:10px 12px}
+  .sub{padding-top:14px}
+  .tw.stack td{padding:4px 10px}
+  .steps li{grid-template-columns:26px minmax(0,1fr);gap:8px}
+  .steps li::before{width:24px;height:24px;font-size:12px}
+  .cl{grid-template-columns:26px minmax(0,1fr)}
+  .cl .ln{padding-right:4px}
+  .cl pre,.vl pre{font-size:13px}
+  .cl .ex{padding:6px 10px}
+  .qa summary{padding:10px 12px}
+  .qa .a{margin:0 10px 10px;padding:8px 12px}
+  .stepnav .btn{font-size:14px;padding:8px 14px}
+  .vz-note{font-size:14px;padding:10px 12px}
+  .vz-bar{margin:0 -14px;padding-left:14px;padding-right:14px}
+  .vz-box{padding:8px 10px}
+  .vr{grid-template-columns:minmax(70px,max-content) minmax(0,1fr);gap:8px;padding:3px 4px}
+  .run textarea{font-size:13px}
+  .qcard{padding:22px 16px;min-height:240px}
+  .stats{gap:6px}
+  .stat{padding:8px 10px}
+}
 </style>
 </head>
 <body>
@@ -411,13 +468,13 @@ dialog.lb .close{position:fixed;top:12px;right:12px;border:0;border-radius:99px;
     <div class="lay">
       <aside class="side">
         <div class="hero"><span class="kicker">CPE 一顆星 × UVa</span><h1>題目總覽</h1></div>
-        <input class="search" id="lsearch" type="search" placeholder="搜尋題號、題名或中文題意（按 / 聚焦）">
+        <input class="search" id="lsearch" type="search" placeholder="搜尋題號、題名或題意">
+        <div class="acts"><button class="btn pri" type="button" id="lrand">隨機抽一題</button><a class="btn" id="lcont" href="#" hidden>繼續上次</a></div>
+        <details class="fbox" id="lfbox" open><summary><span>篩選與進度</span><span class="count" id="lcount"></span></summary><div class="fin">
         <div><span class="kicker">範圍</span><div class="chips" id="lgroup"></div></div>
         <div><span class="kicker">進度</span><div class="chips" id="lstate"></div></div>
         <div><span class="kicker">用到的語法</span><select class="sel" id="lsyn"></select></div>
-        <div class="acts"><button class="btn pri" type="button" id="lrand">隨機抽一題</button><a class="btn" id="lcont" href="#" hidden>繼續上次</a></div>
-        <div class="stats" id="lstats"></div>
-        <span class="count" id="lcount"></span>
+        <div class="stats" id="lstats"></div></div></details>
       </aside>
       <div id="lmain"></div>
     </div>
@@ -765,14 +822,14 @@ dialog.lb .close{position:fixed;top:12px;right:12px;border:0;border-radius:99px;
       p.trace.map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div><p class="muted" id="tmsg"></p></div>');
     h += sec('code', '程式解說', '<button class="btn sm" type="button" data-mask="code" aria-pressed="false">自我測驗：遮住說明</button><button class="btn sm" type="button" id="copybtn">複製程式碼</button>',
       '<p class="muted">點任一行會標示該行。開啟自我測驗後，先自己說出這一行在做什麼，再點一下看說明。</p><div class="code" id="codebox">' +
-      p.code.map((c, i) => '<div class="cl"><span class="ln">' + (i + 1) + '</span><pre>' + (hl(c[0]) || ' ') + '</pre><div class="ex m"><span>' + esc(c[1]) + '</span></div></div>').join('') + '</div>' +
+      p.code.map((c, i) => '<div class="cl"><span class="ln">' + (i + 1) + '</span><pre style="--n:' + (c[0].length - c[0].trimStart().length) + '">' + (hl(c[0].trimStart()) || ' ') + '</pre><div class="ex m"><span>' + esc(c[1]) + '</span></div></div>').join('') + '</div>' +
       ((p.syntax || []).length ? '<div class="acts"><span class="kicker">用到的語法</span>' + p.syntax.map(s => synById[s] ? '<a class="pill" style="--c:var(--c2)" href="#syn-' + s + '">' + esc(synById[s].name) + '</a>' : '').join('') + '</div>' : ''));
     h += sec('viz', '逐步執行', '',
       '<p class="muted">程式一次只執行一行。左邊綠色箭頭是剛執行的行，紅色箭頭是下一步要執行的行，右邊是每個變數目前的值、讀入的輸入與印出的輸出。可以按按鈕、拖曳滑桿或用鍵盤左右鍵前後移動。</p>' +
       '<div class="vz"><div class="vz-start"><label>輸入（預設是官方範例，可以改小一點再執行）<textarea class="vz-inp" rows="3" spellcheck="false" aria-label="逐步執行的輸入"></textarea></label>' +
       '<div class="vz-go"><button class="btn pri" type="button" data-v="go">開始逐步執行</button><span class="vz-st muted"></span></div></div>' +
-      '<div class="vz-main" hidden><div class="vz-bar"><button class="btn sm" type="button" data-v="first">第一步</button><button class="btn sm" type="button" data-v="prev">← 上一步</button>' +
-      '<input type="range" min="0" value="0" aria-label="步驟"><button class="btn sm pri" type="button" data-v="next">下一步 →</button><button class="btn sm" type="button" data-v="last">最後一步</button>' +
+      '<div class="vz-main" hidden><div class="vz-bar"><button class="btn sm" type="button" data-v="first" data-wide>第一步</button><button class="btn sm" type="button" data-v="prev">← 上一步</button>' +
+      '<input type="range" min="0" value="0" aria-label="步驟"><button class="btn sm pri" type="button" data-v="next">下一步 →</button><button class="btn sm" type="button" data-v="last" data-wide>最後一步</button>' +
       '<button class="btn sm" type="button" data-v="play">自動播放</button><span class="vz-pos"></span></div>' +
       '<div class="vz-note" aria-live="polite"></div>' +
       '<div class="vz-grid"><div class="vz-code"></div><div class="vz-side"><div class="vz-box"><h5>變數</h5><div class="vz-vars"></div></div>' +
@@ -898,7 +955,7 @@ dialog.lb .close{position:fixed;top:12px;right:12px;border:0;border-radius:99px;
     const V = { steps: [], states: [], k: 0, out: '', inp: '', err: '', trunc: false, timer: null };
     VZ = V;
     inp.value = p.sample.inp + '\n';
-    cbox.innerHTML = lines.map((l, i) => '<div class="vl" data-l="' + (i + 1) + '"><span class="ln">' + (i + 1) + '</span><span class="ar"></span><pre>' + (hl(l) || ' ') + '</pre></div>').join('');
+    cbox.innerHTML = lines.map((l, i) => '<div class="vl" data-l="' + (i + 1) + '"><span class="ln">' + (i + 1) + '</span><span class="ar"></span><pre style="--n:' + (l.length - l.trimStart().length) + '">' + (hl(l.trimStart()) || ' ') + '</pre></div>').join('');
     function stop() { if (V.timer) { clearInterval(V.timer); V.timer = null; playB.textContent = '自動播放'; } }
     function show(k) {
       const S = V.steps; k = Math.max(0, Math.min(S.length - 1, k)); V.k = k;
@@ -1138,6 +1195,9 @@ dialog.lb .close{position:fixed;top:12px;right:12px;border:0;border-radius:99px;
   lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
 
   buildList(); buildPlist(); buildVocabSide(); buildSyntax(); refreshProgress();
+  /* 手機上篩選區預設收合，寬度改回桌機時恢復展開 */
+  const MQ = window.matchMedia && matchMedia('(max-width: 860px)');
+  if (MQ) { $('#lfbox').open = !MQ.matches; if (MQ.addEventListener) MQ.addEventListener('change', e => { $('#lfbox').open = !e.matches; }); }
   route();
 })();
 </script>
